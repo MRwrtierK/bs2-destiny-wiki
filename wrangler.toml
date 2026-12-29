@@ -1,0 +1,9 @@
+name = "bs2-destiny-wiki"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "public"
+
+# 创建 D1 数据库后，将下面的 database_id 替换成你的实际 ID
+[[d1_databases]]
+binding = "DB"
+database_name = "bs2-destiny-submissions"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
