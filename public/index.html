@@ -2340,7 +2340,7 @@ const SUB_LS_KEYS = {
 };
 
 // Optional hardcoded cloud API endpoint if hosted separately from Cloudflare Pages
-window.BS2_SUBMISSION_API = window.BS2_SUBMISSION_API || '';
+window.BS2_SUBMISSION_API = window.BS2_SUBMISSION_API || (location.protocol === 'file:' ? 'https://bs2-destiny-wiki.pages.dev' : '');
 
 const subStore = {
   mode: 'detecting', // 'cloud' | 'local' | 'error'

@@ -6,4 +6,4 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "bs2-destiny-submissions"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "2c977667-1a58-4a9a-a56d-f1f22a9a5984"
