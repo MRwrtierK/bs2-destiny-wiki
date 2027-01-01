@@ -57,6 +57,13 @@ function b64urlDecode(str) {
   return out;
 }
 
+export function getAllowedGuildIds(env) {
+  return String(env?.DISCORD_GUILD_ID || '')
+    .split(/[,;\s]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
 export function isDiscordAuthConfigured(env) {
   return Boolean(
     env &&
@@ -164,7 +171,8 @@ export async function requireDiscordWriteAuth(request, env) {
   if (!session || !session.uid) {
     return { ok: false, status: 401, error: '请先完成 Discord 指定群成员验证后再投稿或修改' };
   }
-  if (String(session.guild_id || '') !== String(env.DISCORD_GUILD_ID || '').trim()) {
+  const allowedGuilds = getAllowedGuildIds(env);
+  if (!allowedGuilds.includes(String(session.guild_id || ''))) {
     return { ok: false, status: 403, error: '你的 Discord 验证已失效，请重新登录验证群成员身份' };
   }
   return { ok: true, enforced: true, session };
