@@ -129,7 +129,13 @@ export async function onRequest(context) {
   // (private + Vary: Cookie guarantees CDN/shared caches never leak it to unauthenticated visitors)
   if (request.method === 'GET' && !p.startsWith('/api/') && resp.status === 200) {
     const newHeaders = new Headers(resp.headers);
-    newHeaders.set('Cache-Control', 'private, max-age=1800, stale-while-revalidate=86400');
+    const isLongStatic = /^\/worldmap-/.test(p);
+    newHeaders.set(
+      'Cache-Control',
+      isLongStatic
+        ? 'private, max-age=86400, stale-while-revalidate=604800'
+        : 'private, max-age=1800, stale-while-revalidate=86400'
+    );
     newHeaders.set('Vary', 'Cookie');
     return new Response(resp.body, {
       status: resp.status,
