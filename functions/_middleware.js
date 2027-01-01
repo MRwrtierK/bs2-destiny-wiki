@@ -1,7 +1,7 @@
 import {
   isDiscordAuthConfigured,
   getAllowedGuildIds,
-  getAuthenticatedDiscordUser,
+  getAuthSession,
   json,
 } from './api/_util.js';
 
@@ -113,7 +113,7 @@ export async function onRequest(context) {
     return next();
   }
 
-  const session = await getAuthenticatedDiscordUser(request, env);
+  const session = await getAuthSession(request, env);
   const allowedGuilds = getAllowedGuildIds(env);
   const isAuthed = Boolean(session && allowedGuilds.includes(String(session.guild_id || '')));
 
