@@ -74,7 +74,7 @@ export async function onRequestGet({ request, env }) {
   // 2. Fetch user identity and guild list in parallel
   const [userResp, guildsResp] = await Promise.all([
     fetch('https://discord.com/api/users/@me', { headers: { Authorization: 'Bearer ' + accessToken } }),
-    fetch('https://discord.com/api/users/@me/guilds', { headers: { Authorization: 'Bearer ' + accessToken } }),
+    fetch('https://discord.com/api/users/@me/guilds?limit=200', { headers: { Authorization: 'Bearer ' + accessToken } }),
   ]);
   if (!userResp.ok || !guildsResp.ok) {
     return htmlResp('读取失败', '<h2>读取 Discord 账号或群列表失败</h2><p>请重试登录。</p><a class="btn" href="/">返回 Wiki</a>', 502, { 'Set-Cookie': clearStateCookie });
@@ -82,10 +82,12 @@ export async function onRequestGet({ request, env }) {
 
   const user = await userResp.json();
   const guilds = await guildsResp.json();
-  const requiredGuildId = String(env.DISCORD_GUILD_ID).trim();
-  const inGuild = Array.isArray(guilds) && guilds.some(g => String(g.id) === requiredGuildId);
+  const allowedGuilds = getAllowedGuildIds(env);
+  const matchedGuild = Array.isArray(guilds)
+    ? guilds.find(g => allowedGuilds.includes(String(g.id)))
+    : null;
 
-  if (!inGuild) {
+  if (!matchedGuild) {
     const inviteHtml = env.DISCORD_INVITE_URL
       ? `<p>请先加入指定 Discord 服务器：<a class="btn" href="${escapeHtml(env.DISCORD_INVITE_URL)}" target="_blank" rel="noopener noreferrer">前往加入 DC 群</a></p>`
       : '';
@@ -111,7 +113,7 @@ export async function onRequestGet({ request, env }) {
     username: String(user.username || '').slice(0, 32),
     display_name: displayName,
     avatar: avatarUrl,
-    guild_id: requiredGuildId,
+    guild_id: String(matchedGuild.id),
     iat: Date.now(),
     exp: Date.now() + 1000 * 60 * 60 * 24 * 7,
   };
