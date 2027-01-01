@@ -7,7 +7,7 @@ import {
 } from '../../_util.js';
 
 function htmlResp(title, bodyHtml, status = 200, extraHeaders = {}) {
-  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${title}</title>
+  const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>${title}</title><link rel="icon" type="image/png" href="/favicon.png">
 <style>body{background:#0b0c12;color:#e6dfd1;font-family:"Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;}
 .box{max-width:520px;background:#141722;border:1px solid #2e344b;border-radius:12px;padding:24px;line-height:1.7;}
 h2{margin:0 0 10px;color:#d4af63;font-size:18px;} a.btn{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:6px;background:#2a3552;color:#e8f0ff;text-decoration:none;border:1px solid #4c6496;}
