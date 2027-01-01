@@ -531,6 +531,110 @@
   }
   .sub-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Destiny JSON Auto-Parser UI */
+  .sub-json-box {
+    background: #0d1018; border: 1px dashed #3d4869; border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 12px;
+  }
+  .sub-json-box-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .sub-json-box-head b { font-size: 12.5px; color: #9fc7ff; }
+  .sub-json-box textarea {
+    width: 100%; min-height: 76px; max-height: 220px; resize: vertical;
+    padding: 7px 10px; border-radius: 6px; border: 1px solid #2b3248;
+    background: #07090e; color: #d8e5ff; font-size: 12px;
+    font-family: Consolas, Monaco, monospace; line-height: 1.45; outline: none;
+  }
+  .sub-json-box textarea:focus { border-color: #6ba4e8; }
+  .sub-json-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 7px;
+  }
+  .sub-json-msg { font-size: 11.5px; color: var(--muted); }
+  .sub-json-msg.ok { color: #7cd898; }
+  .sub-json-msg.warn { color: #f0bc68; }
+  .sub-json-msg.err { color: #f08a86; }
+  .sub-json-pick-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px;
+    padding-top: 7px; border-top: 1px dashed #242b3f; font-size: 11.5px; color: #c7d1e4;
+  }
+  .sub-json-pick-row select {
+    padding: 4px 8px; border-radius: 5px; border: 1px solid #354160;
+    background: #090b12; color: var(--text); font-size: 12px; max-width: 100%;
+  }
+  .jp-modal-card {
+    background: #10131d; border: 1px solid #2a3045; border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .jp-modal-card.unchecked { opacity: 0.55; }
+  .jp-item-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .jp-match-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px;
+  }
+  .jp-match-row select, .jp-match-row input {
+    padding: 4px 8px; border-radius: 5px; border: 1px solid #2f364d;
+    background: #080a10; color: var(--text); font-size: 12px;
+  }
+  .jp-match-status { font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+  .jp-match-status.exact { background: rgba(74,173,115,0.16); border: 1px solid rgba(74,173,115,0.45); color: #8be0aa; }
+  .jp-match-status.fuzzy { background: rgba(212,175,99,0.16); border: 1px solid rgba(212,175,99,0.45); color: #f2cf84; }
+  .jp-match-status.none { background: rgba(217,83,79,0.16); border: 1px solid rgba(217,83,79,0.45); color: #f39a96; }
+  .jp-list-wrap { display: flex; flex-direction: column; gap: 9px; max-height: 44vh; overflow-y: auto; padding-right: 3px; }
+  /* Discord Auth & AI Generator UI */
+  .dc-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+    border-radius: 999px; font-size: 12px; cursor: pointer;
+    border: 1px solid #4752c4; background: rgba(88,101,242,0.16); color: #d5dcff;
+    transition: all .15s;
+  }
+  .dc-pill:hover { background: rgba(88,101,242,0.28); border-color: #7289da; }
+  .dc-pill.authed { border-color: #3d7a58; background: rgba(74,173,115,0.14); color: #9ce6b7; }
+  .dc-avatar { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+  .dc-gate-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 13px; border-radius: 8px; margin-bottom: 12px;
+    background: rgba(88,101,242,0.12); border: 1px solid rgba(114,137,218,0.45);
+    font-size: 12.5px; color: #dbe2ff;
+  }
+  .dc-verified-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10.5px; padding: 1px 6px; border-radius: 999px;
+    background: rgba(88,101,242,0.18); border: 1px solid rgba(114,137,218,0.45); color: #c4ceff;
+  }
+  .ai-sec-banner {
+    background: rgba(74,173,115,0.09); border: 1px solid rgba(74,173,115,0.38);
+    border-radius: 8px; padding: 9px 12px; font-size: 12px; color: #bde8cc;
+    line-height: 1.55; margin-bottom: 12px;
+  }
+  .ai-config-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    background: #0d1018; border: 1px solid #262d42; border-radius: 8px; padding: 11px;
+    margin-bottom: 12px;
+  }
+  .ai-chat-history {
+    display: flex; flex-direction: column; gap: 9px;
+    max-height: 36vh; overflow-y: auto; padding: 8px;
+    background: #080a10; border: 1px solid #23283b; border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .ai-msg { padding: 8px 11px; border-radius: 7px; font-size: 12.5px; line-height: 1.55; }
+  .ai-msg.user { background: #171e30; border: 1px solid #2d3b5e; color: #dde7ff; align-self: flex-end; max-width: 90%; }
+  .ai-msg.assistant { background: #12151f; border: 1px solid #2c3147; color: #e5dfd2; align-self: stretch; }
+  .ai-msg.err { background: rgba(217,83,79,0.12); border: 1px solid rgba(217,83,79,0.45); color: #f5a3a0; }
+  .ai-msg-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+  .ai-preview-box {
+    background: #0c0e15; border: 1px solid #354160; border-radius: 7px;
+    padding: 9px 11px; margin-top: 6px; font-size: 12px;
+  }
+  .ai-btn-glow {
+    background: linear-gradient(135deg, rgba(139,92,246,0.28), rgba(59,130,246,0.28));
+    border: 1px solid #7c6bf0 !important; color: #efeaff !important;
+  }
+  .ai-btn-glow:hover { background: linear-gradient(135deg, rgba(139,92,246,0.42), rgba(59,130,246,0.42)); }
   @media (max-width: 640px) {
     .sub-form-grid { grid-template-columns: 1fr; }
     .sub-plaza-grid { grid-template-columns: 1fr; }
@@ -593,6 +697,12 @@
 <div class="modal-backdrop" id="subSettingsBackdrop">
   <div class="modal" style="max-width:620px;" id="subSettingsBody"></div>
 </div>
+<div class="modal-backdrop" id="jsonParserBackdrop">
+  <div class="modal" style="max-width:860px;" id="jsonParserBody"></div>
+</div>
+<div class="modal-backdrop" id="aiGenBackdrop">
+  <div class="modal" style="max-width:860px;" id="aiGenBody"></div>
+</div>
 <div class="sub-toast" id="subToast"></div>
 
 <script>
@@ -627,7 +737,7 @@ let state = {
 
 function esc(s) {
   if (s === null || s === undefined) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 function iconHtml(iconIdx) {
@@ -2337,6 +2447,16 @@ const SUB_LS_KEYS = {
   likes: 'bs2_destiny_liked_ids_v1',
   author: 'bs2_destiny_username_v1',
   apiBase: 'bs2_destiny_api_base_v1',
+  dcToken: 'bs2_destiny_dc_token_v1',
+  aiCfg: 'bs2_destiny_ai_cfg_v1',
+};
+
+const dcAuthState = {
+  configured: false,
+  enforced: false,
+  authenticated: false,
+  guildName: '',
+  user: null,
 };
 
 // Optional hardcoded cloud API endpoint if hosted separately from Cloudflare Pages
@@ -2378,7 +2498,13 @@ function removeEditToken(id) {
   delete map[id];
   writeJsonLS(SUB_LS_KEYS.tokens, map);
 }
-function isMySubmission(id) { return Boolean(getEditTokens()[id]); }
+function isMySubmission(id, subObj) {
+  if (getEditTokens()[id]) return true;
+  if (dcAuthState.authenticated && dcAuthState.user && subObj && subObj.discord_user_id) {
+    return String(subObj.discord_user_id) === String(dcAuthState.user.id);
+  }
+  return false;
+}
 
 function getLikedSet() { return new Set(readJsonLS(SUB_LS_KEYS.likes, [])); }
 function setLikedSet(set) { writeJsonLS(SUB_LS_KEYS.likes, [...set]); }
@@ -2478,14 +2604,92 @@ function renderSyncStatusPill() {
   } else {
     text = `本地离线模式 · ${subStore.list.length} 条投稿 · 点此配云端`;
   }
-  mount.innerHTML = `<button type="button" class="sub-sync-pill" id="btnOpenSubSettings" title="${esc(subStore.statusNote)}"><span class="sub-dot ${dotCls}"></span><span>${esc(text)}</span></button>`;
+  let dcPillHtml = '';
+  if (subStore.mode === 'cloud') {
+    if (dcAuthState.authenticated && dcAuthState.user) {
+      const av = dcAuthState.user.avatar ? `<img class="dc-avatar" src="${esc(dcAuthState.user.avatar)}" alt="">` : '<span>✓</span>';
+      dcPillHtml = `<button type="button" class="dc-pill authed" id="btnDcAuthAction" title="已通过 Discord 群成员验证，点击管理或退出">${av}<span>DC: ${esc(dcAuthState.user.display_name || dcAuthState.user.username)}</span></button>`;
+    } else if (dcAuthState.configured) {
+      dcPillHtml = `<button type="button" class="dc-pill" id="btnDcAuthAction" title="登录 Discord 并验证指定服务器成员身份后即可投稿"><span>🛡</span><span>Discord 群验证登录</span></button>`;
+    } else {
+      dcPillHtml = `<button type="button" class="dc-pill" id="btnDcAuthAction" title="Discord 验证功能已就绪，点击查看站长配置说明" style="opacity:0.8;"><span>🛡</span><span>DC 验证（待配置）</span></button>`;
+    }
+  }
+  mount.innerHTML = `${dcPillHtml}<button type="button" class="sub-sync-pill" id="btnOpenJsonParser" title="粘贴或上传《命定之诗》JSON，自动解析技能/装备/道具/状态并批量投稿"><span style="color:var(--gold);font-weight:700;">⚡</span><span>解析命定 JSON</span></button><button type="button" class="sub-sync-pill" id="btnOpenSubSettings" title="${esc(subStore.statusNote)}"><span class="sub-dot ${dotCls}"></span><span>${esc(text)}</span></button>`;
 }
+
+function getStoredDcToken() {
+  try { return sessionStorage.getItem(SUB_LS_KEYS.dcToken) || localStorage.getItem(SUB_LS_KEYS.dcToken) || ''; } catch { return ''; }
+}
+function saveStoredDcToken(tk) {
+  try {
+    if (tk) { sessionStorage.setItem(SUB_LS_KEYS.dcToken, tk); localStorage.setItem(SUB_LS_KEYS.dcToken, tk); }
+    else { sessionStorage.removeItem(SUB_LS_KEYS.dcToken); localStorage.removeItem(SUB_LS_KEYS.dcToken); }
+  } catch {}
+}
+
+async function refreshDiscordAuthState() {
+  if (subStore.mode !== 'cloud') return;
+  try {
+    const me = await apiFetchJson('/api/auth/me', { method: 'GET' });
+    dcAuthState.configured = Boolean(me.configured);
+    dcAuthState.enforced = Boolean(me.enforced);
+    dcAuthState.authenticated = Boolean(me.authenticated);
+    dcAuthState.guildName = me.guild_name || '';
+    dcAuthState.user = me.user || null;
+    if (dcAuthState.authenticated && dcAuthState.user && !getSavedUsername()) {
+      saveUsername(dcAuthState.user.display_name || dcAuthState.user.username || '');
+    }
+  } catch {}
+  renderSyncStatusPill();
+  refreshOpenModalSubs();
+}
+
+function startDiscordLogin() {
+  if (subStore.mode !== 'cloud') {
+    showSubToast('当前为本地离线模式，无需 Discord 验证');
+    return;
+  }
+  const base = subStore.apiBase || location.origin;
+  const isLocalFile = location.protocol === 'file:' || Boolean(subStore.apiBase && subStore.apiBase !== location.origin);
+  if (isLocalFile) {
+    const w = window.open(base + '/api/auth/discord/login?mode=popup', 'bs2_dc_oauth', 'width=540,height=720');
+    if (!w) showSubToast('弹窗被浏览器拦截，请允许弹窗或在网页版打开验证');
+  } else {
+    location.href = '/api/auth/discord/login?mode=redirect';
+  }
+}
+
+async function logoutDiscordAuth() {
+  saveStoredDcToken('');
+  try { await apiFetchJson('/api/auth/logout', { method: 'POST' }); } catch {}
+  dcAuthState.authenticated = false;
+  dcAuthState.user = null;
+  renderSyncStatusPill();
+  refreshOpenModalSubs();
+  showSubToast('已退出 Discord 登录');
+}
+
+window.addEventListener('message', ev => {
+  const d = ev && ev.data;
+  if (!d || d.type !== 'bs2-dc-auth-ok' || !d.token) return;
+  try {
+    const expectedOrigin = new URL(subStore.apiBase || location.origin).origin;
+    if (ev.origin !== expectedOrigin) return;
+  } catch { return; }
+  saveStoredDcToken(d.token);
+  refreshDiscordAuthState().then(() => showSubToast('✓ Discord 群成员验证成功！'));
+});
 
 async function apiFetchJson(path, options = {}) {
   const url = (subStore.apiBase || '') + path;
+  const dcTk = getStoredDcToken();
+  const extraHeaders = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (dcTk && !extraHeaders.Authorization) extraHeaders.Authorization = 'Bearer ' + dcTk;
   const resp = await fetch(url, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    credentials: subStore.apiBase && subStore.apiBase !== location.origin ? 'omit' : 'include',
+    headers: extraHeaders,
   });
   let data = null;
   try { data = await resp.json(); } catch {}
@@ -2507,7 +2711,11 @@ async function initSubmissionsBackend() {
       if (health && health.ok) {
         subStore.mode = 'cloud';
         subStore.statusNote = candidateBase ? ('已连接远程云端：' + candidateBase) : '已连接本站云端数据库（多人实时共享）';
-        await refreshSubmissionsFromCloud();
+        await Promise.all([refreshSubmissionsFromCloud(), refreshDiscordAuthState()]);
+        if (location.search.includes('dc_auth=ok')) {
+          showSubToast('✓ Discord 群成员验证成功，现在可以自由投稿与管理自己的方案了！');
+          try { history.replaceState(null, '', location.pathname + location.hash); } catch {}
+        }
         return;
       }
     } catch (err) {
@@ -2597,7 +2805,8 @@ async function createSubmissionRecord(payload) {
 
 async function updateSubmissionRecord(id, payload) {
   const editToken = getEditTokens()[id] || '';
-  if (!editToken) throw new Error('未找到本条投稿的作者编辑凭证');
+  const canDc = Boolean(dcAuthState.authenticated && dcAuthState.user);
+  if (!editToken && !canDc) throw new Error('未找到本条投稿的作者编辑凭证（请登录对应 Discord 账号）');
   if (subStore.mode === 'cloud') {
     const res = await apiFetchJson('/api/submissions/' + encodeURIComponent(id), {
       method: 'PUT',
@@ -2626,7 +2835,8 @@ async function updateSubmissionRecord(id, payload) {
 
 async function deleteSubmissionRecord(id) {
   const editToken = getEditTokens()[id] || '';
-  if (!editToken) throw new Error('未找到本条投稿的作者编辑凭证');
+  const canDc = Boolean(dcAuthState.authenticated && dcAuthState.user);
+  if (!editToken && !canDc) throw new Error('未找到本条投稿的作者编辑凭证（请登录对应 Discord 账号）');
   if (subStore.mode === 'cloud') {
     await apiFetchJson('/api/submissions/' + encodeURIComponent(id), {
       method: 'DELETE',
@@ -2894,13 +3104,521 @@ function formatSubTime(iso) {
 }
 
 // ======================================================
+// Destiny-Poem JSON Auto-Parser (自动解析命定 JSON)
+// ======================================================
+const DESTINY_ATTRS = ['力量', '敏捷', '体质', '智力', '精神'];
+const DESTINY_STATE_TYPE_SET = new Set(STATE_TYPES);
+
+function cleanJsonInputText(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  const fenceMatch = s.match(/^```(?:json|jsonc|javascript|js)?\s*([\s\S]*?)\s*```$/i);
+  if (fenceMatch) s = fenceMatch[1].trim();
+  return s;
+}
+
+function stripJsonCommentsAndTrailingCommas(str) {
+  let out = '';
+  let inStr = false;
+  let strCh = '';
+  let escaped = false;
+  for (let i = 0; i < str.length; i++) {
+    const c = str[i];
+    const next = str[i + 1];
+    if (inStr) {
+      out += c;
+      if (escaped) { escaped = false; continue; }
+      if (c === '\\') { escaped = true; continue; }
+      if (c === strCh) inStr = false;
+      continue;
+    }
+    if (c === '"' || c === "'") {
+      inStr = true;
+      strCh = c;
+      out += c;
+      continue;
+    }
+    if (c === '/' && next === '/') {
+      while (i < str.length && str[i] !== '\n') i++;
+      out += '\n';
+      continue;
+    }
+    if (c === '/' && next === '*') {
+      i += 2;
+      while (i < str.length && !(str[i] === '*' && str[i + 1] === '/')) i++;
+      i++;
+      continue;
+    }
+    out += c;
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+
+function extractBalancedObjectLiterals(text) {
+  const out = [];
+  let i = 0;
+  while (i < text.length) {
+    const start = text.indexOf('{', i);
+    if (start === -1) break;
+    let depth = 0, inStr = false, strCh = '', escFlag = false, end = -1;
+    for (let j = start; j < text.length; j++) {
+      const c = text[j];
+      if (inStr) {
+        if (escFlag) { escFlag = false; continue; }
+        if (c === '\\') { escFlag = true; continue; }
+        if (c === strCh) inStr = false;
+        continue;
+      }
+      if (c === '"' || c === "'") { inStr = true; strCh = c; continue; }
+      if (c === '{') depth++;
+      else if (c === '}') {
+        depth--;
+        if (depth === 0) { end = j; break; }
+      }
+    }
+    if (end !== -1) {
+      out.push(text.slice(start, end + 1));
+      i = end + 1;
+    } else {
+      break;
+    }
+  }
+  return out;
+}
+
+function tryLooseParseJson(text) {
+  const s = cleanJsonInputText(text);
+  if (!s) return { ok: false, error: '内容为空' };
+  try { return { ok: true, value: JSON.parse(s) }; } catch {}
+  const cleaned = stripJsonCommentsAndTrailingCommas(s);
+  try { return { ok: true, value: JSON.parse(cleaned) }; } catch {}
+  if (/^["'][^"']+["']\s*:\s*\{/.test(cleaned)) {
+    try { return { ok: true, value: JSON.parse('{' + cleaned + '}') }; } catch {}
+  }
+  const blocks = extractBalancedObjectLiterals(cleaned);
+  if (blocks.length === 1) {
+    try { return { ok: true, value: JSON.parse(blocks[0]) }; } catch {}
+  }
+  // Safe pure-JSON normalizer for single-quoted strings & unquoted keys (zero eval / Function)
+  try {
+    let norm = cleaned.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, inner) => '"' + inner.replace(/\\'/g, "'").replace(/"/g, '\\"') + '"');
+    norm = norm.replace(/([{,]\s*)([A-Za-z_\u4e00-\u9fa5][A-Za-z0-9_\u4e00-\u9fa5]*)\s*:/g, '$1"$2":');
+    const wrapped = /^"[^"]+"\s*:\s*\{/.test(norm) ? ('{' + norm + '}') : norm;
+    const val = JSON.parse(wrapped);
+    if (val && typeof val === 'object') return { ok: true, value: val };
+  } catch {}
+  return { ok: false, error: '无法解析为合法 JSON（请检查括号、引号或逗号是否成对）' };
+}
+
+function isDestinyEntityObject(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return false;
+  const has = k => Object.prototype.hasOwnProperty.call(obj, k);
+  const signals = ['品质', '效果', '标签', '消耗', '位置', '剩余时间', '层数', '来源', '描述'];
+  let score = 0;
+  for (const k of signals) { if (has(k)) score++; }
+  if (has('效果')) return true;
+  if (has('品质') && score >= 2) return true;
+  if (has('类型') && (has('剩余时间') || has('来源') || has('层数'))) return true;
+  return false;
+}
+
+function inferDestinyKind(obj, containerHint = '', preferredKind = '') {
+  const has = k => Object.prototype.hasOwnProperty.call(obj, k);
+  const hint = String(containerHint || '');
+  const typeStr = String(obj['类型'] || '').trim();
+  const slotStr = String(obj['位置'] || '').trim();
+  const tags = Array.isArray(obj['标签']) ? obj['标签'].map(x => String(x)) : (typeof obj['标签'] === 'string' ? [obj['标签']] : []);
+  const tagJoined = tags.join(' ');
+
+  if (
+    DESTINY_STATE_TYPE_SET.has(typeStr) ||
+    has('剩余时间') || has('层数') ||
+    (has('来源') && !has('品质')) ||
+    /状态|state|buff|debuff/i.test(hint)
+  ) {
+    return 'state';
+  }
+  if (
+    /^(主动|被动|主动\/被动|被动\/主动)$/.test(typeStr) ||
+    /技能|skill/i.test(hint) ||
+    (has('消耗') && !slotStr && !/消耗品|道具|物品|魔书|材料|贵重/.test(typeStr))
+  ) {
+    return 'skill';
+  }
+  if (
+    slotStr ||
+    /武器|防具|饰品|装备|盾|枪|戒指|护符|头盔|铠甲/.test(typeStr) ||
+    /装备|gear|equip|weapon|armor/i.test(hint)
+  ) {
+    if (/weapon|武器/i.test(hint) || /武器/.test(typeStr) || /主手|双手/.test(slotStr)) return 'weapon';
+    if (/armor|防具|饰品/i.test(hint) || /防具|饰品|盾|戒指|护符|头盔|躯干|副手/.test(typeStr + ' ' + slotStr)) return 'armor';
+    if (/有效距离/.test(tagJoined) && /攻击\s*[:：]/.test(tagJoined) && !/防御\s*[:：]/.test(tagJoined)) return 'weapon';
+    if (/防御\s*[:：]/.test(tagJoined) && !/攻击\s*[:：]/.test(tagJoined)) return 'armor';
+    if (preferredKind === 'weapon' || preferredKind === 'armor') return preferredKind;
+    return 'weapon';
+  }
+  if (
+    /消耗品|道具|物品|材料|魔书|圣书|贵重|药水|弹药|秘药|法则源质/.test(typeStr) ||
+    /背包|道具|物品|bag|item/i.test(hint) ||
+    has('数量')
+  ) {
+    return 'item';
+  }
+  if (preferredKind && SUBMITTABLE_KINDS.has(preferredKind)) return preferredKind;
+  if (/威力\s*[:：]/.test(tagJoined)) return 'skill';
+  if (/防御\s*[:：]/.test(tagJoined)) return 'armor';
+  if (/攻击\s*[:：]/.test(tagJoined)) return 'weapon';
+  return 'skill';
+}
+
+function formatEffectsValueToLines(eff) {
+  if (!eff) return '';
+  if (typeof eff === 'string') return eff.trim();
+  if (Array.isArray(eff)) {
+    return eff.map(item => {
+      if (typeof item === 'string') return item.trim();
+      if (item && typeof item === 'object') {
+        return Object.entries(item).map(([k, v]) => k + ': ' + (typeof v === 'string' ? v : JSON.stringify(v))).join('\n');
+      }
+      return '';
+    }).filter(Boolean).join('\n');
+  }
+  if (typeof eff === 'object') {
+    const lines = [];
+    for (const [k, v] of Object.entries(eff)) {
+      if (k.startsWith('_') || v === null || v === undefined) continue;
+      if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') {
+        lines.push(k + ': ' + String(v).trim());
+      } else if (Array.isArray(v)) {
+        lines.push(k + ': ' + v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join('；'));
+      } else if (typeof v === 'object') {
+        lines.push(k + ': ' + JSON.stringify(v));
+      }
+    }
+    return lines.join('\n');
+  }
+  return String(eff);
+}
+
+function normalizeTagArray(rawTags) {
+  if (Array.isArray(rawTags)) return rawTags.map(t => String(t ?? '').trim()).filter(Boolean);
+  if (typeof rawTags === 'string') {
+    const s = rawTags.trim();
+    if (!s) return [];
+    if (/\[[^\]]+\]/.test(s)) {
+      const m = [...s.matchAll(/\[([^\]]+)\]/g)].map(x => x[1].trim()).filter(Boolean);
+      if (m.length) return m;
+    }
+    return s.split(/[,，]/).map(x => x.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function normalizeQualityValue(kind, rawQual, rawType) {
+  if (kind === 'state') {
+    const t = String(rawType || rawQual || '').trim();
+    for (const st of STATE_TYPES) { if (t.includes(st)) return st; }
+    return '特殊';
+  }
+  const q = String(rawQual || '').trim();
+  for (const item of QUALITIES) { if (q.includes(item)) return item; }
+  return '史诗';
+}
+
+function mapDestinyEntityToFormData(name, obj, kind) {
+  const fields = {};
+  const tags = normalizeTagArray(obj['标签']);
+  const quality = normalizeQualityValue(kind, obj['品质'], obj['类型']);
+  const effectsText = formatEffectsValueToLines(obj['效果']);
+  if (effectsText) fields.effects = effectsText;
+
+  if (kind === 'state') {
+    if (obj['层数'] !== undefined && obj['层数'] !== null && String(obj['层数']).trim() !== '') {
+      fields.stacks = String(obj['层数']).trim();
+    }
+    const dur = obj['剩余时间'] ?? obj['持续时间'] ?? obj['持续'];
+    if (dur !== undefined && dur !== null && String(dur).trim() !== '') {
+      fields.duration = String(dur).trim();
+    }
+    if (obj['来源'] !== undefined && obj['来源'] !== null && String(obj['来源']).trim() !== '') {
+      fields.source = String(obj['来源']).trim();
+    }
+    const extraNotes = [];
+    if (obj['描述']) extraNotes.push('描述: ' + String(obj['描述']).trim());
+    if (obj['备注']) extraNotes.push(String(obj['备注']).trim());
+    if (tags.length) extraNotes.push('标签: [' + tags.join('][') + ']');
+    if (extraNotes.length) fields.note = extraNotes.join('\n');
+    return { kind, title: String(name || '').trim(), quality, fields };
+  }
+
+  if (obj['描述']) fields.desc = String(obj['描述']).trim();
+
+  const leftoverTags = [];
+  const atkDefParts = [];
+  const targetParts = [];
+
+  if (kind === 'skill') {
+    const tStr = String(obj['类型'] || '').trim();
+    if (tStr.includes('主动') && tStr.includes('被动')) fields.skill_type = '主动/被动';
+    else if (tStr.includes('被动')) fields.skill_type = '被动';
+    else fields.skill_type = '主动';
+
+    if (obj['消耗'] !== undefined && obj['消耗'] !== null && String(obj['消耗']).trim() !== '') {
+      fields.cost = String(obj['消耗']).trim();
+    }
+    for (const tag of tags) {
+      if (!fields.attr && DESTINY_ATTRS.includes(tag)) { fields.attr = tag; continue; }
+      const mPow = tag.match(/^威力\s*[:：]\s*(.+)$/);
+      if (mPow && !fields.power) { fields.power = mPow[1].trim(); continue; }
+      const mRng = tag.match(/^有效距离\s*[:：]\s*(.+)$/);
+      if (mRng && !fields.range) { fields.range = mRng[1].trim(); continue; }
+      if (/^(单体|自身|群体|全体|友方|敌方|指定目标|范围\s*[:：]|目标\s*[:：])/.test(tag)) {
+        targetParts.push(tag); continue;
+      }
+      leftoverTags.push(tag);
+    }
+    if (targetParts.length) fields.target = targetParts.join(', ');
+    if (leftoverTags.length) fields.tags = leftoverTags.join(', ');
+  } else if (kind === 'weapon' || kind === 'armor') {
+    fields.equip_type = String(obj['类型'] || (kind === 'weapon' ? '武器' : '防具')).trim();
+    if (obj['位置']) fields.slot = String(obj['位置']).trim();
+
+    for (const tag of tags) {
+      if (/^(攻击|防御|物理攻击|魔法攻击|物理防御|魔法防御|攻防)\s*[:：+\-]/.test(tag)) {
+        atkDefParts.push(tag); continue;
+      }
+      const mRng = tag.match(/^有效距离\s*[:：]\s*(.+)$/);
+      if (mRng && kind === 'weapon' && !fields.range) { fields.range = mRng[1].trim(); continue; }
+      leftoverTags.push(tag);
+    }
+    if (atkDefParts.length) fields.atk_def = atkDefParts.join(', ');
+    if (leftoverTags.length) fields.tags = leftoverTags.join(', ');
+  } else if (kind === 'item') {
+    fields.item_type = String(obj['类型'] || '消耗品').trim();
+    if (obj['消耗'] !== undefined && obj['消耗'] !== null && String(obj['消耗']).trim() !== '') {
+      fields.cost = String(obj['消耗']).trim();
+    }
+    if (tags.length) fields.tags = tags.join(', ');
+  }
+
+  const extraNotes = [];
+  if (obj['数量'] !== undefined && obj['数量'] !== null) extraNotes.push('默认数量: ' + obj['数量']);
+  if (obj['备注']) extraNotes.push(String(obj['备注']).trim());
+  if (obj['_隐藏'] === true) extraNotes.push('纯战斗主动技（默认 _隐藏: true）');
+  if (extraNotes.length) fields.note = extraNotes.join('\n');
+
+  return { kind, title: String(name || '').trim(), quality, fields };
+}
+
+function extractDestinyEntitiesFromData(root, preferredKind = '') {
+  const results = [];
+  const seenKey = new Set();
+
+  function pushEntity(name, obj, hint) {
+    const kind = inferDestinyKind(obj, hint, preferredKind);
+    const mapped = mapDestinyEntityToFormData(name, obj, kind);
+    const sig = mapped.kind + '|' + mapped.title + '|' + (mapped.fields.effects || '').slice(0, 60);
+    if (seenKey.has(sig)) return;
+    seenKey.add(sig);
+    results.push({ ...mapped, rawName: name, containerHint: hint });
+  }
+
+  function extractFromScriptContent(contentStr, entryName) {
+    const text = String(contentStr || '');
+    const varRegex = /(?:const|let|var)\s+(skillObj|gearObj|equipObj|bagObj|itemObj|stateObj|statusObj)\s*=\s*\{/g;
+    let m;
+    while ((m = varRegex.exec(text)) !== null) {
+      const varName = m[1];
+      const braceStart = m.index + m[0].length - 1;
+      const blocks = extractBalancedObjectLiterals(text.slice(braceStart));
+      if (blocks.length) {
+        const parsed = tryLooseParseJson(blocks[0]);
+        if (parsed.ok && parsed.value && typeof parsed.value === 'object') {
+          walk(parsed.value, varName, 0);
+        }
+      }
+    }
+    const setvarRegex = /setvar\s*\(\s*['"][^'"]*(技能|装备|背包|道具|状态)[^'"]*['"]\s*,\s*\{/g;
+    while ((m = setvarRegex.exec(text)) !== null) {
+      const hint = m[1];
+      const braceStart = m.index + m[0].length - 1;
+      const blocks = extractBalancedObjectLiterals(text.slice(braceStart));
+      if (blocks.length) {
+        const parsed = tryLooseParseJson(blocks[0]);
+        if (parsed.ok && parsed.value && typeof parsed.value === 'object') {
+          walk(parsed.value, hint, 0);
+        }
+      }
+    }
+    const fenceRegex = new RegExp('```json\s*([\s\S]*?)```', 'gi');
+    while ((m = fenceRegex.exec(text)) !== null) {
+      const parsed = tryLooseParseJson(m[1]);
+      if (parsed.ok) walk(parsed.value, entryName || '', 0);
+    }
+  }
+
+  function walk(node, hint = '', depth = 0) {
+    if (!node || typeof node !== 'object' || depth > 8) return;
+
+    if (Array.isArray(node)) {
+      node.forEach((item, idx) => {
+        if (item && typeof item === 'object') {
+          if (isDestinyEntityObject(item)) {
+            const nm = item['名称'] || item['name'] || item['title'] || ('未命名条目#' + (idx + 1));
+            pushEntity(nm, item, hint);
+          } else {
+            walk(item, hint, depth + 1);
+          }
+        }
+      });
+      return;
+    }
+
+    if (node.entries && typeof node.entries === 'object') {
+      const entries = Array.isArray(node.entries) ? node.entries : Object.values(node.entries);
+      for (const ent of entries) {
+        if (ent && typeof ent === 'object' && typeof ent.content === 'string') {
+          extractFromScriptContent(ent.content, ent.comment || ent.name || '');
+        }
+      }
+    }
+
+    if (isDestinyEntityObject(node)) {
+      const nm = node['名称'] || node['name'] || node['title'] || '';
+      pushEntity(nm, node, hint);
+      return;
+    }
+
+    for (const [k, v] of Object.entries(node)) {
+      if (!v || typeof v !== 'object') continue;
+      if (k.startsWith('_') || k === 'metadata' || k === 'profile') continue;
+      if (isDestinyEntityObject(v)) {
+        pushEntity(k, v, hint);
+      } else {
+        const nextHint = /技能|装备|武器|防具|饰品|背包|道具|物品|状态|skill|gear|equip|weapon|armor|bag|item|state/i.test(k) ? k : hint;
+        walk(v, nextHint, depth + 1);
+      }
+    }
+  }
+
+  walk(root, '', 0);
+  return results;
+}
+
+function parseDestinyJsonInput(rawText, preferredKind = '') {
+  const text = String(rawText || '').trim();
+  if (!text) return { ok: false, error: '请先粘贴《命定之诗》JSON 内容', items: [] };
+
+  const parsed = tryLooseParseJson(text);
+  if (parsed.ok) {
+    const items = extractDestinyEntitiesFromData(parsed.value, preferredKind);
+    if (items.length) return { ok: true, items };
+    return {
+      ok: false,
+      error: 'JSON 格式有效，但未识别出《命定》技能/装备/道具/状态字段（需含“效果”或“品质/类型/标签”等键）',
+      items: [],
+    };
+  }
+
+  const fromScript = extractDestinyEntitiesFromData({ entries: [{ content: text, comment: '' }] }, preferredKind);
+  if (fromScript.length) return { ok: true, items: fromScript };
+
+  const items = [];
+  const blocks = extractBalancedObjectLiterals(stripJsonCommentsAndTrailingCommas(text));
+  for (const blk of blocks) {
+    const p = tryLooseParseJson(blk);
+    if (p.ok) items.push(...extractDestinyEntitiesFromData(p.value, preferredKind));
+  }
+  if (items.length) return { ok: true, items };
+
+  return { ok: false, error: parsed.error || '无法解析输入内容，请确认是有效的《命定》JSON 片段', items: [] };
+}
+
+function normalizeMatchStr(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[\s·・•_\-—–()（）【】\[\]「」『』《》"'’‘:：]/g, '');
+}
+
+function getAllEntriesByKind(kind) {
+  if (kind === 'skill') return DB.skills || [];
+  if (kind === 'weapon') return DB.weapons || [];
+  if (kind === 'armor') return DB.armors || [];
+  if (kind === 'item') return DB.items || [];
+  if (kind === 'state') return DB.states || [];
+  return [];
+}
+
+function findBestWikiMatch(kind, title) {
+  const norm = normalizeMatchStr(title);
+  if (!norm) return { entry: null, confidence: 'none', kind };
+
+  const searchKinds = [kind, ...([...SUBMITTABLE_KINDS].filter(k => k !== kind))];
+  let bestFuzzy = null;
+
+  for (let ki = 0; ki < searchKinds.length; ki++) {
+    const k = searchKinds[ki];
+    const pool = getAllEntriesByKind(k);
+    for (const e of pool) {
+      const nZh = normalizeMatchStr(e.name_zh);
+      const nEn = normalizeMatchStr(e.name_en);
+      const nDl = normalizeMatchStr(e.name_dlsite);
+      if (nZh === norm || (nEn && nEn === norm) || (nDl && nDl === norm)) {
+        return { entry: e, confidence: 'exact', kind: k };
+      }
+      let score = 0;
+      if (nZh && norm.length >= 2 && (nZh.includes(norm) || norm.includes(nZh))) {
+        score = Math.min(nZh.length, norm.length) / Math.max(nZh.length, norm.length);
+        if (ki === 0) score += 0.25;
+      } else if (nEn && norm.length >= 3 && (nEn.includes(norm) || norm.includes(nEn))) {
+        score = (Math.min(nEn.length, norm.length) / Math.max(nEn.length, norm.length)) * 0.9;
+        if (ki === 0) score += 0.2;
+      }
+      if (score > 0.55 && (!bestFuzzy || score > bestFuzzy.score)) {
+        bestFuzzy = { entry: e, confidence: 'fuzzy', kind: k, score };
+      }
+    }
+    if (ki === 0 && bestFuzzy && bestFuzzy.score >= 0.85) return bestFuzzy;
+  }
+
+  return bestFuzzy || { entry: null, confidence: 'none', kind };
+}
+
+function applyParsedEntityToEntryForm(form, entity, currentKind) {
+  if (!form || !entity) return 0;
+  let filled = 0;
+  const titleInput = form.querySelector('input[name="title"]');
+  if (titleInput && entity.title) { titleInput.value = entity.title; filled++; }
+  const qualSel = form.querySelector('select[name="quality"]');
+  if (qualSel && entity.quality) {
+    const qVal = normalizeQualityValue(currentKind, entity.quality, entity.quality);
+    if (Array.from(qualSel.options).some(o => o.value === qVal)) { qualSel.value = qVal; filled++; }
+  }
+  const fields = entity.fields || {};
+  for (const [k, v] of Object.entries(fields)) {
+    if (v === undefined || v === null || String(v).trim() === '') continue;
+    const ctrl = form.querySelector('[name="f_' + k + '"]');
+    if (!ctrl) continue;
+    if (ctrl.tagName === 'SELECT') {
+      if (Array.from(ctrl.options).some(o => o.value === String(v))) { ctrl.value = String(v); filled++; }
+    } else {
+      ctrl.value = String(v);
+      filled++;
+    }
+  }
+  return filled;
+}
+
+let entryFormParsedCandidates = [];
+
+// ======================================================
 // Render Submission Cards, Entry Section & Plaza
 // ======================================================
 function renderSingleSubmissionCard(sub, showOriginHeader = false) {
   const f = sub.fields || {};
   const km = KIND_META[sub.kind] || { label: sub.kind, color: 'b-cat' };
   const liked = getLikedSet().has(sub.id);
-  const mine = isMySubmission(sub.id);
+  const mine = isMySubmission(sub.id, sub);
   const tags = buildTagListForSubmission(sub);
   const effLines = splitEffectLines(f.effects);
 
@@ -2955,7 +3673,7 @@ function renderSingleSubmissionCard(sub, showOriginHeader = false) {
         <div class="sub-card-title-row">
           <span class="sub-q-badge sub-q-${esc(sub.quality || '史诗')}">${esc(sub.quality || '史诗')}</span>
           <span class="sub-card-title">${esc(sub.title || getOriginEntryName(sub.kind, sub.entry_id))}</span>
-          <span class="sub-author-chip">by ${esc(sub.author || '匿名旅人')}</span>
+          <span class="sub-author-chip">by ${esc(sub.author || '匿名旅人')}</span>${sub.discord_user_id ? `<span class="dc-verified-badge" title="已通过指定 Discord 群成员验证：${esc(sub.discord_username || sub.author)}">DC已验证</span>` : ''}
           ${mine ? '<span class="badge b-free">我的投稿</span>' : ''}
         </div>
         <span class="sub-time">${esc(formatSubTime(sub.updated_at || sub.created_at))}${sub.updated_at && sub.created_at && sub.updated_at !== sub.created_at ? ' (已编辑)' : ''}</span>
@@ -2986,7 +3704,7 @@ function renderEntrySubmissionForm(kind, id, editingSub) {
   const origin = getOriginEntry(kind, id);
   const spec = getTemplateSpec(kind, origin);
   const originName = origin ? (origin.name_zh || origin.name_en) : ('#' + id);
-  const curAuthor = editingSub ? editingSub.author : getSavedUsername();
+  const curAuthor = editingSub ? editingSub.author : (getSavedUsername() || (dcAuthState.user ? (dcAuthState.user.display_name || dcAuthState.user.username) : ''));
   const curTitle = editingSub ? editingSub.title : originName;
   const curQuality = editingSub ? editingSub.quality : spec.defaultQuality;
   const curFields = editingSub ? (editingSub.fields || {}) : {};
@@ -2998,6 +3716,21 @@ function renderEntrySubmissionForm(kind, id, editingSub) {
         <button type="button" class="sub-btn sm" data-sub-act="cancel-form">收起</button>
       </div>
       <div class="sub-ref-tip">${esc(spec.tip)}</div>
+      <div class="sub-json-box" id="subEntryJsonBox">
+        <div class="sub-json-box-head">
+          <b>⚡ 粘贴《命定之诗》JSON 自动解析填充</b>
+          <span style="font-size:11px;color:var(--muted);">支持单条 JSON / 多条对象 / 角色 DLC 世界书片段 / Markdown 代码块</span>
+        </div>
+        <textarea id="subEntryJsonInput" placeholder='直接粘贴命定 JSON 即可自动拆解品质、消耗、标签、攻防/威力、有效距离、效果与描述，例如：&#10;{ "斩魔之剑": { "品质": "史诗", "类型": "武器", "位置": "主手", "标签": ["攻击: 360", "有效距离: 贴身(0)"], "效果": { "破魔刃": "物理伤害+20%。" }, "描述": "..." } }'></textarea>
+        <div class="sub-json-bar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="sub-btn sm primary" data-sub-act="parse-entry-json">⚡ 解析并自动填充表单</button>
+            <button type="button" class="sub-btn sm" data-sub-act="clear-entry-json">清空</button>
+          </div>
+          <span class="sub-json-msg" id="subEntryJsonMsg">粘贴后点击「解析并自动填充表单」，填完后仍可自由微调</span>
+        </div>
+        <div class="sub-json-pick-row" id="subEntryJsonPickRow" style="display:none;"></div>
+      </div>
       <div class="sub-form-grid">
         <div class="sub-field">
           <label>投稿用户名（自由取名，无需注册）<span class="req">*</span></label>
@@ -3067,6 +3800,7 @@ function renderEntrySubmissionSection(kind, id) {
             <button type="button" class="sub-btn sm ${subUiState.entrySort==='likes'?'primary':''}" data-sub-act="sort-entry" data-sort="likes">按点赞排序</button>
             <button type="button" class="sub-btn sm ${subUiState.entrySort==='newest'?'primary':''}" data-sub-act="sort-entry" data-sort="newest">按最新排序</button>
           ` : ''}
+          <button type="button" class="sub-btn ai-btn-glow" data-sub-act="open-ai-gen" data-sub-kind="${esc(kind)}" data-sub-entry="${id}">✨ AI 一键生成</button>
           <button type="button" class="sub-btn primary" data-sub-act="toggle-form">${subUiState.openForm && !editingSub ? '收起表单' : '＋ 我来投稿命定化方案'}</button>
         </div>
       </div>
@@ -3279,8 +4013,766 @@ document.getElementById('subSettingsBackdrop').addEventListener('click', e => {
   if (e.target.id === 'subSettingsBackdrop') closeSubSettings();
 });
 
+// ======================================================
+// Batch Destiny JSON Parser & Importer Modal (批量解析导入)
+// ======================================================
+const jsonParserState = {
+  rawText: '',
+  items: [],
+  importing: false,
+};
+
+function openJsonParserModal() {
+  renderJsonParserModal();
+  document.getElementById('jsonParserBackdrop').classList.add('open');
+}
+
+window.closeJsonParserModal = function() {
+  document.getElementById('jsonParserBackdrop').classList.remove('open');
+};
+
+document.getElementById('jsonParserBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'jsonParserBackdrop') closeJsonParserModal();
+});
+
+function buildEntrySelectOptions(kind, selectedId, filterText) {
+  const pool = getAllEntriesByKind(kind);
+  const q = String(filterText || '').trim().toLowerCase();
+  let matched = pool;
+  if (q) {
+    matched = pool.filter(e =>
+      String(e.id) === q ||
+      ('#' + e.id) === q ||
+      String(e.name_zh || '').toLowerCase().includes(q) ||
+      String(e.name_en || '').toLowerCase().includes(q)
+    );
+  }
+  const limited = matched.slice(0, 60);
+  if (selectedId && !limited.some(e => e.id === Number(selectedId))) {
+    const sel = getOriginEntry(kind, selectedId);
+    if (sel) limited.unshift(sel);
+  }
+  const opts = ['<option value="">-- 请选择要绑定的 Wiki 原版条目 --</option>'];
+  for (const e of limited) {
+    const nm = e.name_zh || e.name_en || ('#' + e.id);
+    const en = e.name_en && e.name_en !== nm ? (' / ' + e.name_en) : '';
+    opts.push(`<option value="${e.id}" ${Number(selectedId) === e.id ? 'selected' : ''}>#${e.id} ${esc(nm)}${esc(en)}</option>`);
+  }
+  if (matched.length > 60) {
+    opts.push(`<option value="" disabled>... 还有 ${matched.length - 60} 条，请输入关键词筛选</option>`);
+  }
+  return opts.join('');
+}
+
+function renderJsonParserModal() {
+  const body = document.getElementById('jsonParserBody');
+  if (!body) return;
+  const savedName = getSavedUsername();
+  const checkedReady = jsonParserState.items.filter(x => x.checked && x.matchEntryId);
+  const checkedCount = jsonParserState.items.filter(x => x.checked).length;
+
+  const itemsHtml = jsonParserState.items.map((it, idx) => {
+    const statusCls = it.matchEntryId ? (it.matchConfidence === 'exact' ? 'exact' : 'fuzzy') : 'none';
+    const statusText = it.matchEntryId
+      ? (it.matchConfidence === 'exact' ? '✓ 同名精确匹配' : (it.matchConfidence === 'manual' ? '✓ 已手动绑定' : '≈ 模糊匹配（请确认）'))
+      : '⚠ 未自动匹配，请搜索绑定';
+    const effLines = String((it.fields && it.fields.effects) || '').split(/\r?\n/).slice(0, 2).join(' / ');
+    const kindOpts = Object.entries(KIND_META).map(([k, m]) => `<option value="${k}" ${k === it.kind ? 'selected' : ''}>${esc(m.label)}</option>`).join('');
+    return `<div class="jp-modal-card ${it.checked ? '' : 'unchecked'}" data-jp-idx="${idx}">
+      <div class="jp-item-head">
+        <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+          <input type="checkbox" class="jp-chk" data-jp-idx="${idx}" ${it.checked ? 'checked' : ''}>
+          <span class="sub-q-badge sub-q-${esc(it.quality)}">${esc(it.quality)}</span>
+          <b style="color:#f6eedc;font-size:13.5px;">${esc(it.title || '未命名条目')}</b>
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="jp-match-status ${statusCls}">${statusText}</span>
+          ${it.matchEntryId ? `<button type="button" class="sub-btn sm" data-jp-open-form="${idx}">填入该条目表单微调 →</button>` : ''}
+        </div>
+      </div>
+      <div class="jp-match-row">
+        <span style="color:var(--muted);">归类：</span>
+        <select class="jp-kind-sel" data-jp-idx="${idx}">${kindOpts}</select>
+        <span style="color:var(--muted);">绑定原版条目：</span>
+        <input type="text" class="jp-filter-inp" data-jp-idx="${idx}" value="${esc(it.searchQuery || '')}" placeholder="搜中文/英文/#ID筛选" style="width:140px;">
+        <select class="jp-entry-sel" data-jp-idx="${idx}" style="flex:1;min-width:210px;">${buildEntrySelectOptions(it.kind, it.matchEntryId, it.searchQuery)}</select>
+      </div>
+      <div style="font-size:11.5px;color:#b8c2d6;line-height:1.45;">${effLines ? esc(effLines.slice(0, 160)) + (effLines.length > 160 ? '…' : '') : '<span style="color:#f08a86;">（未识别到效果文本，建议点右上角进入单条表单补充）</span>'}</div>
+    </div>`;
+  }).join('');
+
+  const listSectionHtml = jsonParserState.items.length ? `
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:12.5px;color:#cfc9bc;font-weight:600;">2. 批量投稿用户名：</span>
+        <input id="jpAuthorInput" type="text" maxlength="32" value="${esc(savedName)}" placeholder="输入你的昵称" style="width:170px;padding:5px 9px;border-radius:6px;border:1px solid #2e3347;background:#090a0f;color:var(--text);font-size:12.5px;">
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="sub-btn sm" id="jpBtnSelectMatched">仅勾选已自动匹配</button>
+        <button type="button" class="sub-btn sm" id="jpBtnSelectAll">全选</button>
+        <button type="button" class="sub-btn sm" id="jpBtnSelectNone">全不选</button>
+      </div>
+    </div>
+    <div class="jp-list-wrap" id="jpItemsList">${itemsHtml}</div>
+    <div class="sub-form-foot" style="margin-top:12px;">
+      <span class="sub-form-hint">已勾选 <b>${checkedCount}</b> 条，其中 <b>${checkedReady.length}</b> 条已绑定原版条目可立即批量投稿（${subStore.mode === 'cloud' ? '云端全员实时同步' : '本地保存'}）。</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="sub-btn" onclick="closeJsonParserModal()">关闭</button>
+        <button type="button" class="sub-btn primary" id="jpBtnBatchSubmit" ${!checkedReady.length || jsonParserState.importing ? 'disabled' : ''}>${jsonParserState.importing ? '正在批量投稿...' : ('批量发布已匹配投稿 (' + checkedReady.length + ')')}</button>
+      </div>
+    </div>` : '';
+
+  body.innerHTML = `
+    <div class="modal-top-actions"><button class="modal-close" onclick="closeJsonParserModal()">关闭 ×</button></div>
+    <div style="font-size:17px;font-weight:700;color:var(--gold);margin-bottom:5px;">⚡ 自动解析《命定之诗》JSON（支持单条 / 整张角色 DLC 批量识别）</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">直接粘贴命定技能/装备/道具/状态 JSON（或上传整个角色 DLC 世界书 <code>.json</code>），系统会自动拆分字段、匹配对应的黑魂2原版条目，确认后一键批量投稿或跳转单条微调。</div>
+    <div class="sub-json-box" style="margin-bottom:12px;">
+      <div class="sub-json-box-head">
+        <b>1. 粘贴 JSON 片段 或 上传 .json 文件</b>
+        <label class="sub-btn sm" style="cursor:pointer;">选择本地 .json 文件<input type="file" id="jpFileInput" accept=".json,.txt,application/json" style="display:none;"></label>
+      </div>
+      <textarea id="jpRawInput" style="min-height:110px;" placeholder='支持以下任意格式：&#10;① 单条/多条命定 JSON：{ "月光大剑": { "品质": "传说", "类型": "武器", "位置": "双手", "标签": ["攻击: 850", "有效距离: 近程(2)"], "效果": { ... }, "描述": "..." } }&#10;② 角色分类结构：{ "技能": {...}, "装备": {...}, "背包": {...}, "状态": {...} }&#10;③ SillyTavern《命定之诗》角色 DLC 世界书完整 JSON（自动提取 skillObj / gearObj / bagObj）'>${esc(jsonParserState.rawText)}</textarea>
+      <div class="sub-json-bar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="sub-btn primary" id="jpBtnParse">⚡ 立即解析 JSON</button>
+          <button type="button" class="sub-btn" id="jpBtnClear">清空</button>
+        </div>
+        <span class="sub-json-msg" id="jpParseStatus">${jsonParserState.items.length ? ('已解析出 ' + jsonParserState.items.length + ' 条命定条目，请核对下方匹配的 Wiki 条目') : '等待输入 JSON 内容'}</span>
+      </div>
+    </div>
+    ${listSectionHtml}`;
+
+  bindJsonParserModalEvents();
+}
+
+function runBatchJsonParse(rawText) {
+  jsonParserState.rawText = rawText;
+  const res = parseDestinyJsonInput(rawText, '');
+  if (!res.ok) {
+    jsonParserState.items = [];
+    renderJsonParserModal();
+    const st = document.getElementById('jpParseStatus');
+    if (st) { st.textContent = '解析失败：' + res.error; st.className = 'sub-json-msg err'; }
+    return;
+  }
+  jsonParserState.items = res.items.map((it, idx) => {
+    const match = findBestWikiMatch(it.kind, it.title);
+    const finalKind = match.entry && match.confidence === 'exact' ? match.kind : it.kind;
+    return {
+      uid: idx,
+      checked: Boolean(match.entry),
+      kind: finalKind,
+      title: it.title || (match.entry ? (match.entry.name_zh || match.entry.name_en) : ('未命名#' + (idx + 1))),
+      quality: normalizeQualityValue(finalKind, it.quality, it.quality),
+      fields: it.fields || {},
+      matchEntryId: match.entry ? match.entry.id : '',
+      matchConfidence: match.confidence,
+      searchQuery: '',
+    };
+  });
+  renderJsonParserModal();
+  const matchedCnt = jsonParserState.items.filter(x => x.matchEntryId).length;
+  const st = document.getElementById('jpParseStatus');
+  if (st) {
+    st.textContent = `解析成功：共识别 ${jsonParserState.items.length} 条命定条目，自动匹配 ${matchedCnt} 条原版条目`;
+    st.className = 'sub-json-msg ok';
+  }
+}
+
+function bindJsonParserModalEvents() {
+  const fileInp = document.getElementById('jpFileInput');
+  if (fileInp) {
+    fileInp.onchange = async e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      try { runBatchJsonParse(await f.text()); }
+      catch (err) { showSubToast('读取文件失败：' + err.message); }
+    };
+  }
+  const btnParse = document.getElementById('jpBtnParse');
+  if (btnParse) {
+    btnParse.onclick = () => {
+      const ta = document.getElementById('jpRawInput');
+      runBatchJsonParse(ta ? ta.value : '');
+    };
+  }
+  const btnClear = document.getElementById('jpBtnClear');
+  if (btnClear) {
+    btnClear.onclick = () => {
+      jsonParserState.rawText = '';
+      jsonParserState.items = [];
+      renderJsonParserModal();
+    };
+  }
+  const btnSelMatched = document.getElementById('jpBtnSelectMatched');
+  if (btnSelMatched) btnSelMatched.onclick = () => { jsonParserState.items.forEach(x => { x.checked = Boolean(x.matchEntryId); }); renderJsonParserModal(); };
+  const btnSelAll = document.getElementById('jpBtnSelectAll');
+  if (btnSelAll) btnSelAll.onclick = () => { jsonParserState.items.forEach(x => { x.checked = true; }); renderJsonParserModal(); };
+  const btnSelNone = document.getElementById('jpBtnSelectNone');
+  if (btnSelNone) btnSelNone.onclick = () => { jsonParserState.items.forEach(x => { x.checked = false; }); renderJsonParserModal(); };
+
+  document.querySelectorAll('.jp-chk').forEach(el => {
+    el.onchange = () => {
+      const idx = Number(el.dataset.jpIdx);
+      if (jsonParserState.items[idx]) {
+        jsonParserState.items[idx].checked = el.checked;
+        renderJsonParserModal();
+      }
+    };
+  });
+  document.querySelectorAll('.jp-kind-sel').forEach(el => {
+    el.onchange = () => {
+      const idx = Number(el.dataset.jpIdx);
+      const it = jsonParserState.items[idx];
+      if (!it) return;
+      it.kind = el.value;
+      it.quality = normalizeQualityValue(it.kind, it.quality, it.quality);
+      const m = findBestWikiMatch(it.kind, it.title);
+      it.matchEntryId = (m.entry && m.kind === it.kind) ? m.entry.id : '';
+      it.matchConfidence = it.matchEntryId ? m.confidence : 'none';
+      it.searchQuery = '';
+      renderJsonParserModal();
+    };
+  });
+  document.querySelectorAll('.jp-filter-inp').forEach(el => {
+    el.oninput = () => {
+      const idx = Number(el.dataset.jpIdx);
+      const it = jsonParserState.items[idx];
+      if (!it) return;
+      it.searchQuery = el.value;
+      const sel = document.querySelector('.jp-entry-sel[data-jp-idx="' + idx + '"]');
+      if (sel) sel.innerHTML = buildEntrySelectOptions(it.kind, it.matchEntryId, it.searchQuery);
+    };
+  });
+  document.querySelectorAll('.jp-entry-sel').forEach(el => {
+    el.onchange = () => {
+      const idx = Number(el.dataset.jpIdx);
+      const it = jsonParserState.items[idx];
+      if (!it) return;
+      it.matchEntryId = el.value ? Number(el.value) : '';
+      it.matchConfidence = it.matchEntryId ? 'manual' : 'none';
+      if (it.matchEntryId) it.checked = true;
+      renderJsonParserModal();
+    };
+  });
+  document.querySelectorAll('[data-jp-open-form]').forEach(el => {
+    el.onclick = () => {
+      const idx = Number(el.dataset.jpOpenForm);
+      const it = jsonParserState.items[idx];
+      if (!it || !it.matchEntryId) return;
+      closeJsonParserModal();
+      openEntryModal(it.kind, Number(it.matchEntryId));
+      subUiState.openForm = true;
+      subUiState.editingId = null;
+      renderEntrySubmissionSection(it.kind, Number(it.matchEntryId));
+      const form = document.getElementById('subEntryForm');
+      if (form) {
+        applyParsedEntityToEntryForm(form, it, it.kind);
+        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        showSubToast('已将「' + it.title + '」自动填入投稿表单，可微调后发布');
+      }
+    };
+  });
+  const btnBatch = document.getElementById('jpBtnBatchSubmit');
+  if (btnBatch) {
+    btnBatch.onclick = async () => {
+      if (jsonParserState.importing) return;
+      const authorInp = document.getElementById('jpAuthorInput');
+      const author = String(authorInp ? authorInp.value : '').trim();
+      if (!author) { showSubToast('请先填写投稿用户名'); if (authorInp) authorInp.focus(); return; }
+      const targets = jsonParserState.items.filter(x => x.checked && x.matchEntryId);
+      if (!targets.length) { showSubToast('请先勾选并绑定至少一条原版条目'); return; }
+      const missingEff = targets.filter(x => !(x.fields && String(x.fields.effects || '').trim()));
+      if (missingEff.length) {
+        showSubToast('有 ' + missingEff.length + ' 条缺少效果文本，请先点「填入该条目表单微调」补全或取消勾选');
+        return;
+      }
+      saveUsername(author);
+      jsonParserState.importing = true;
+      renderJsonParserModal();
+      let okCount = 0;
+      let failCount = 0;
+      for (const it of targets) {
+        try {
+          await createSubmissionRecord({
+            kind: it.kind,
+            entry_id: Number(it.matchEntryId),
+            author: author.slice(0, 32),
+            title: String(it.title || getOriginEntryName(it.kind, it.matchEntryId)).slice(0, 60),
+            quality: it.quality,
+            fields: it.fields || {},
+          });
+          okCount++;
+        } catch { failCount++; }
+      }
+      jsonParserState.importing = false;
+      render();
+      refreshOpenModalSubs();
+      if (failCount === 0) {
+        showSubToast(`✦ 成功批量发布 ${okCount} 条命定化投稿！`);
+        closeJsonParserModal();
+      } else {
+        showSubToast(`发布完成：成功 ${okCount} 条，失败 ${failCount} 条`);
+        renderJsonParserModal();
+      }
+    };
+  }
+}
+
+// ======================================================
+// Secure BYOK AI Generator (纯浏览器直连 · 零后端经手 · 默认仅内存闭包保存 Key)
+// ======================================================
+const AI_KEY_VAULT = (() => {
+  let memKey = '';
+  let persistOptIn = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(SUB_LS_KEYS.aiCfg) || '{}');
+    if (saved && saved.persistKey === true && typeof saved.apiKey === 'string' && saved.apiKey) {
+      memKey = saved.apiKey;
+      persistOptIn = true;
+    }
+  } catch {}
+  return {
+    getKey: () => memKey,
+    isPersist: () => persistOptIn,
+    setKey: (k, persist) => {
+      memKey = String(k || '').trim();
+      persistOptIn = Boolean(persist);
+      try {
+        const cur = JSON.parse(localStorage.getItem(SUB_LS_KEYS.aiCfg) || '{}');
+        cur.persistKey = persistOptIn;
+        if (persistOptIn && memKey) cur.apiKey = memKey;
+        else delete cur.apiKey;
+        localStorage.setItem(SUB_LS_KEYS.aiCfg, JSON.stringify(cur));
+      } catch {}
+    },
+    wipe: () => {
+      memKey = '';
+      persistOptIn = false;
+      try {
+        const cur = JSON.parse(localStorage.getItem(SUB_LS_KEYS.aiCfg) || '{}');
+        delete cur.apiKey;
+        cur.persistKey = false;
+        localStorage.setItem(SUB_LS_KEYS.aiCfg, JSON.stringify(cur));
+      } catch {}
+    },
+  };
+})();
+
+const AI_PRESETS = [
+  { id: 'deepseek', label: 'DeepSeek 官方', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  { id: 'openrouter', label: 'OpenRouter', baseUrl: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-chat-v3-0324' },
+  { id: 'siliconflow', label: '硅基流动 SiliconFlow', baseUrl: 'https://api.siliconflow.cn/v1', model: 'deepseek-ai/DeepSeek-V3' },
+  { id: 'openai', label: 'OpenAI 官方', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  { id: 'gemini_oai', label: 'Google Gemini (OpenAI兼容)', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' },
+  { id: 'custom', label: '自定义中转站 / 本地 Ollama', baseUrl: '', model: '' },
+];
+
+function loadAiPublicConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SUB_LS_KEYS.aiCfg) || '{}');
+    return {
+      preset: raw.preset || 'deepseek',
+      baseUrl: raw.baseUrl || 'https://api.deepseek.com/v1',
+      model: raw.model || 'deepseek-chat',
+    };
+  } catch {
+    return { preset: 'deepseek', baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' };
+  }
+}
+
+function saveAiPublicConfig(cfg) {
+  try {
+    const cur = JSON.parse(localStorage.getItem(SUB_LS_KEYS.aiCfg) || '{}');
+    cur.preset = cfg.preset || 'custom';
+    cur.baseUrl = String(cfg.baseUrl || '').trim();
+    cur.model = String(cfg.model || '').trim();
+    localStorage.setItem(SUB_LS_KEYS.aiCfg, JSON.stringify(cur));
+  } catch {}
+}
+
+function validateSafeAiEndpoint(rawBaseUrl) {
+  const s = String(rawBaseUrl || '').trim().replace(/\/+$/, '');
+  if (!s) return { ok: false, error: '请先填写 API Base URL' };
+  let parsed;
+  try { parsed = new URL(s); } catch { return { ok: false, error: 'API 地址格式不合法，请以 https:// 开头' }; }
+  const isLocal = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1' || parsed.hostname === '[::1]';
+  if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && isLocal)) {
+    return { ok: false, error: '安全限制：为防网络窃听，仅允许 https:// 接口（本地测试仅放行 localhost / 127.0.0.1）' };
+  }
+  if (parsed.origin === location.origin) {
+    return { ok: false, error: '安全拦截：禁止将 API Key 发往本站域名' };
+  }
+  try {
+    if (subStore.apiBase && parsed.origin === new URL(subStore.apiBase).origin) {
+      return { ok: false, error: '安全拦截：禁止将 API Key 发往投稿服务器域名' };
+    }
+  } catch {}
+  const chatUrl = /\/chat\/completions$/i.test(parsed.pathname) ? s : (s + '/chat/completions');
+  return { ok: true, url: chatUrl };
+}
+
+function buildOriginEntrySummaryText(kind, origin) {
+  if (!origin) return '（未找到原版条目数据）';
+  const lines = [
+    '原版分类: ' + ((KIND_META[kind] || {}).label || kind),
+    '条目ID: #' + origin.id,
+    '中文名: ' + (origin.name_zh || ''),
+  ];
+  if (origin.name_en) lines.push('英文名: ' + origin.name_en);
+  if (origin.desc_zh) lines.push('原版描述: ' + origin.desc_zh);
+  if (origin.desc_en) lines.push('英文描述: ' + origin.desc_en);
+  if (origin.cat) lines.push('子分类: ' + origin.cat);
+  if (origin.mp_cost !== undefined && origin.mp_cost !== null) lines.push('原版MP消耗: ' + origin.mp_cost);
+  if (origin.tp_cost !== undefined && origin.tp_cost !== null) lines.push('原版TP消耗: ' + origin.tp_cost);
+  if (origin.scope) lines.push('原版范围: ' + origin.scope);
+  if (origin.hit_type) lines.push('原版命中类型: ' + origin.hit_type);
+  if (origin.formula) lines.push('原版伤害公式: ' + origin.formula);
+  if (origin.element) lines.push('原版属性: ' + origin.element);
+  if (origin.price !== undefined) lines.push('原版价格: ' + origin.price);
+  if (origin.params && Array.isArray(origin.params)) {
+    const pNames = ['HP', 'MP', 'ATK', 'DEF', 'MAT', 'MDF', 'AGI', 'LUK'];
+    const nz = origin.params.map((v, i) => v ? (pNames[i] + ':' + (v > 0 ? '+' + v : v)) : '').filter(Boolean);
+    if (nz.length) lines.push('原版属性修正: ' + nz.join(', '));
+  }
+  if (origin.effects && Array.isArray(origin.effects) && origin.effects.length) {
+    lines.push('原版附加效果: ' + origin.effects.map(e => typeof e === 'string' ? e : (e.text || JSON.stringify(e))).join('；'));
+  }
+  if (origin.traits && Array.isArray(origin.traits) && origin.traits.length) {
+    lines.push('原版特性: ' + origin.traits.map(t => typeof t === 'string' ? t : (t.text || JSON.stringify(t))).join('；'));
+  }
+  if (origin.note_clean) lines.push('原版备注: ' + origin.note_clean);
+  return lines.join('\n');
+}
+
+function buildDestinyAiSystemPrompt(kind) {
+  const schemaByKind = {
+    skill: JSON.stringify({ "命定化技能名": { "品质": "普通|优良|稀有|史诗|传说|神话|唯一", "类型": "主动|被动|主动/被动", "消耗": "如 攻击: 800 MP（被动填 无）", "标签": ["主属性(力量/敏捷/体质/智力/精神)", "目标范围(单体/群体/自身)", "有效距离: 近程(2)/中程(4)/远程(8)", "威力: 数值", "其他属性或特性标签"], "效果": { "主效果名": "具体可执行的《命定之诗》数值与机制描述", "附加机制名": "触发条件、倍率、状态或冷却说明" }, "描述": "简短风味描述，贴合黑魂2与命定之诗世界观" } }, null, 2),
+    weapon: JSON.stringify({ "命定化武器名": { "品质": "普通|优良|稀有|史诗|传说|神话|唯一", "类型": "武器", "位置": "主手|双手|副手", "标签": ["攻击: 数值", "防御: 数值(可选)", "有效距离: 贴身(0)/近程(2)/中程(4)/远程(8)", "武器类型标签", "铭文: 可选拉丁文/短句"], "效果": { "特效1": "具体数值/触发机制", "特效2": "主动或被动特效" }, "描述": "简短风味描述" } }, null, 2),
+    armor: JSON.stringify({ "命定化防具/饰品名": { "品质": "普通|优良|稀有|史诗|传说|神话|唯一", "类型": "防具|饰品", "位置": "头部|躯干|副手|饰品", "标签": ["防御: 数值", "抗性或材质标签"], "效果": { "特效1": "具体减伤/属性加成/被动机制" }, "描述": "简短风味描述" } }, null, 2),
+    item: JSON.stringify({ "命定化道具名": { "品质": "普通|优良|稀有|史诗|传说|神话|唯一", "类型": "消耗品|药水|弹药|魔书|材料|贵重品", "标签": ["消耗品", "瞬发/单次/其他标签"], "效果": { "使用效果": "[消耗: 动作: 辅助/无] 具体回复或触发数值" }, "描述": "简短风味描述" } }, null, 2),
+    state: JSON.stringify({ "命定化状态名": { "类型": "增益|减益|特殊", "层数": "如 1（上限3层）或 不可叠加", "剩余时间": "如 3回合 / 永久", "来源": "如 魔法-施加者-来源技能; 解除方式", "效果": "具体每回合或常驻数值影响与解除条件" } }, null, 2),
+  };
+  return [
+    '你是《命定之诗与黄昏之歌》（RPG 战斗协议 v1.8）与《BLACK SOULS II》的资深数值策划助手。',
+    '你的任务是：结合提供的黑魂2原版条目设定和用户的改编要求，输出规范、可玩、数值自洽的《命定之诗》化 JSON 方案。',
+    '硬性输出要求：',
+    '1. 每次回复必须包含一个标准 JSON 代码块（```json ... ```），严格符合下方结构；代码块外可用 1~3 句简短说明本次设计思路或修改点。',
+    '2. 数值清晰可执行，不堆砌空泛形容词，不复述通用战斗协议规则。',
+    '3. 当用户提出修改意见时，基于上一版方案精准迭代并重新输出完整 JSON 代码块。',
+    '目标 JSON 模板：',
+    schemaByKind[kind] || schemaByKind.skill,
+  ].join('\n');
+}
+
+const aiGenState = {
+  kind: 'skill',
+  entryId: 0,
+  messages: [],
+  latestParsed: null,
+  loading: false,
+  showConfig: false,
+  promptDraft: '',
+  abortCtrl: null,
+};
+
+function openAiGenModal(kind, entryId) {
+  const sameEntry = aiGenState.kind === kind && Number(aiGenState.entryId) === Number(entryId);
+  if (!sameEntry) {
+    aiGenState.kind = kind;
+    aiGenState.entryId = Number(entryId);
+    aiGenState.messages = [];
+    aiGenState.latestParsed = null;
+    aiGenState.promptDraft = '';
+  }
+  aiGenState.showConfig = !AI_KEY_VAULT.getKey();
+  renderAiGenModal();
+  document.getElementById('aiGenBackdrop').classList.add('open');
+}
+
+window.closeAiGenModal = function() {
+  if (aiGenState.abortCtrl) { try { aiGenState.abortCtrl.abort(); } catch {} aiGenState.abortCtrl = null; }
+  aiGenState.loading = false;
+  document.getElementById('aiGenBackdrop').classList.remove('open');
+};
+
+document.getElementById('aiGenBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'aiGenBackdrop') closeAiGenModal();
+});
+
+function buildCopyableExternalPrompt(kind, origin, userReq) {
+  return [
+    buildDestinyAiSystemPrompt(kind),
+    '',
+    '=== 黑魂2原版条目数据 ===',
+    buildOriginEntrySummaryText(kind, origin),
+    '',
+    '=== 我的改编要求 ===',
+    String(userReq || '').trim() || '请保留原版核心风味与机制特色，适配为《命定之诗》平衡可用的史诗级方案。',
+  ].join('\n');
+}
+
+function renderAiGenModal() {
+  const body = document.getElementById('aiGenBody');
+  if (!body) return;
+  const origin = getOriginEntry(aiGenState.kind, aiGenState.entryId);
+  const originName = origin ? (origin.name_zh || origin.name_en || ('#' + aiGenState.entryId)) : ('#' + aiGenState.entryId);
+  const km = KIND_META[aiGenState.kind] || { label: aiGenState.kind };
+  const pubCfg = loadAiPublicConfig();
+  const hasKey = Boolean(AI_KEY_VAULT.getKey());
+  const isPersist = AI_KEY_VAULT.isPersist();
+
+  const presetOpts = AI_PRESETS.map(p => `<option value="${esc(p.id)}" ${p.id === pubCfg.preset ? 'selected' : ''}>${esc(p.label)}</option>`).join('');
+
+  const historyHtml = aiGenState.messages.length
+    ? aiGenState.messages.map((m, idx) => {
+        if (m.role === 'user') {
+          return `<div class="ai-msg user"><div class="ai-msg-meta"><span>你（第 ${Math.floor(idx / 2) + 1} 轮要求）</span></div><div style="white-space:pre-wrap;">${esc(m.content)}</div></div>`;
+        }
+        if (m.rawError) {
+          return `<div class="ai-msg err"><div class="ai-msg-meta"><span>请求失败</span></div><div style="white-space:pre-wrap;">${esc(m.rawError)}</div></div>`;
+        }
+        const parsedPreview = m.parsed ? `<div class="ai-preview-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;"><div><span class="sub-q-badge sub-q-${esc(m.parsed.quality)}">${esc(m.parsed.quality)}</span> <b style="color:#f5ebd6;">${esc(m.parsed.title || originName)}</b></div><button type="button" class="sub-btn sm primary" data-ai-apply="${idx}">✓ 采纳此版填入投稿表单</button></div><div style="font-size:11.5px;color:#c7d2e8;white-space:pre-wrap;">${esc((m.parsed.fields && m.parsed.fields.effects) || '（无效果文本）')}</div></div>` : '';
+        return `<div class="ai-msg assistant"><div class="ai-msg-meta"><span>AI 生成方案</span><span>${m.parsed ? '✓ 已自动解析为命定表单结构' : '⚠ 未提取到标准 JSON，可让 AI 补全'}</span></div><div style="white-space:pre-wrap;font-size:12px;color:#cfc9bc;">${esc(m.content)}</div>${parsedPreview}</div>`;
+      }).join('')
+    : '<div style="text-align:center;color:var(--muted);padding:20px 10px;font-size:12.5px;">在下方输入你的改编要求（例如：“做成传说级 Boss 专属技，强化流血联动，消耗 1200 MP”），点击「✨ 一键生成方案」即可。<br>生成后不满意可直接继续提修改意见，支持多轮微调，满意后一键填入投稿表单并上传！</div>';
+
+  const cfgPanelHtml = aiGenState.showConfig ? `
+    <div class="ai-config-grid">
+      <div class="sub-field"><label>快捷接口预设（OpenAI 兼容）</label><select id="aiPresetSel">${presetOpts}</select></div>
+      <div class="sub-field"><label>模型名称（Model）</label><input id="aiModelInp" type="text" value="${esc(pubCfg.model)}" placeholder="如 deepseek-chat / gpt-4o-mini"></div>
+      <div class="sub-field full"><label>API Base URL（强制 https://，本地测试放行 localhost）</label><input id="aiBaseUrlInp" type="text" value="${esc(pubCfg.baseUrl)}" placeholder="https://api.deepseek.com/v1"></div>
+      <div class="sub-field full">
+        <label>你的 API Key（密文输入，仅浏览器直连用）</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input id="aiKeyInp" type="password" autocomplete="off" spellcheck="false" value="${esc(AI_KEY_VAULT.getKey())}" placeholder="sk-..." style="flex:1;min-width:200px;">
+          <button type="button" class="sub-btn sm primary" id="aiSaveCfgBtn">应用配置</button>
+          <button type="button" class="sub-btn sm danger" id="aiWipeKeyBtn">立即清除 Key</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="aiPersistKeyChk" ${isPersist ? 'checked' : ''}>
+          <span>在本机浏览器记住此 Key（默认不勾选：关页自动销毁；公共电脑请勿勾选）</span>
+        </label>
+      </div>
+    </div>` : '';
+
+  body.innerHTML = `
+    <div class="modal-top-actions"><button class="modal-close" onclick="closeAiGenModal()">关闭 ×</button></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <div style="font-size:17px;font-weight:700;color:#d6ccff;">✨ AI 一键生成命定化方案 · <span style="color:var(--gold);">${esc(originName)}</span> <span class="badge ${km.color || 'b-cat'}">${esc(km.label)} #${aiGenState.entryId}</span></div>
+      <button type="button" class="sub-btn sm" id="aiToggleCfgBtn">${aiGenState.showConfig ? '收起 API 配置' : (hasKey ? '⚙ API 已就绪（修改）' : '⚙ 配置自己的 API')}</button>
+    </div>
+    <div class="ai-sec-banner"><b>🔒 零经手隐私保障：</b>你的 API Key <b>绝不会</b>发给本站服务器或站长——请求由你的浏览器直连你填写的 HTTPS 接口（可按 F12 → Network 验证）。Key 默认<b>仅保存在当前页面内存闭包中</b>，关闭或刷新网页即彻底销毁；建议优先使用带额度上限的子 Key。</div>
+    ${cfgPanelHtml}
+    <div class="ai-chat-history" id="aiChatHistory">${historyHtml}</div>
+    <div class="sub-field" style="margin-bottom:9px;">
+      <label>${aiGenState.messages.length ? '继续提修改意见（多轮迭代）' : '写下你的改编要求（AI 会自动结合原版条目数据一起生成）'}</label>
+      <textarea id="aiPromptInput" style="min-height:66px;" placeholder="${aiGenState.messages.length ? '例如：威力太高了降到 900；把冷却改成 2 回合；再加一条流血增伤联动...' : '例如：做成史诗品质主动技，保留原版暗属性与击退特色，适合高精神法师，消耗 600 MP 左右...'}">${esc(aiGenState.promptDraft)}</textarea>
+    </div>
+    <div class="sub-form-foot">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="sub-btn sm" id="aiCopyPromptBtn" title="不想填 API Key？复制完整提示词去任意外部 AI 生成 JSON，再粘到解析框">📋 零Key模式：复制完整提示词</button>
+        ${aiGenState.messages.length ? '<button type="button" class="sub-btn sm" id="aiResetChatBtn">清空对话重来</button>' : ''}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${aiGenState.latestParsed ? '<button type="button" class="sub-btn primary" id="aiUseLatestBtn">✓ 满意！填入投稿表单准备上传</button>' : ''}
+        <button type="button" class="sub-btn ai-btn-glow" id="aiSendBtn" ${aiGenState.loading ? 'disabled' : ''}>${aiGenState.loading ? 'AI 思考生成中...' : (aiGenState.messages.length ? '✨ 按意见修改' : '✨ 一键生成方案')}</button>
+      </div>
+    </div>`;
+
+  bindAiGenModalEvents(origin);
+  const hist = document.getElementById('aiChatHistory');
+  if (hist) hist.scrollTop = hist.scrollHeight;
+}
+
+function applyAiParsedToFormAndClose(parsedEntity) {
+  if (!parsedEntity) return;
+  const kind = aiGenState.kind;
+  const entryId = aiGenState.entryId;
+  closeAiGenModal();
+  subUiState.openForm = true;
+  subUiState.editingId = null;
+  renderEntrySubmissionSection(kind, entryId);
+  const form = document.getElementById('subEntryForm');
+  if (form) {
+    applyParsedEntityToEntryForm(form, parsedEntity, kind);
+    form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showSubToast('✨ 已将 AI 方案自动填入投稿表单，核对无误后即可点击发布投稿！');
+  }
+}
+
+function bindAiGenModalEvents(origin) {
+  const toggleBtn = document.getElementById('aiToggleCfgBtn');
+  if (toggleBtn) toggleBtn.onclick = () => {
+    const ta = document.getElementById('aiPromptInput');
+    if (ta) aiGenState.promptDraft = ta.value;
+    aiGenState.showConfig = !aiGenState.showConfig;
+    renderAiGenModal();
+  };
+
+  const presetSel = document.getElementById('aiPresetSel');
+  if (presetSel) {
+    presetSel.onchange = () => {
+      const p = AI_PRESETS.find(x => x.id === presetSel.value);
+      if (p && p.id !== 'custom') {
+        const bu = document.getElementById('aiBaseUrlInp');
+        const md = document.getElementById('aiModelInp');
+        if (bu) bu.value = p.baseUrl;
+        if (md) md.value = p.model;
+      }
+    };
+  }
+
+  function commitCfgInputs() {
+    const bu = document.getElementById('aiBaseUrlInp');
+    const md = document.getElementById('aiModelInp');
+    const ps = document.getElementById('aiPresetSel');
+    const ky = document.getElementById('aiKeyInp');
+    const persistChk = document.getElementById('aiPersistKeyChk');
+    if (bu && md && ps) {
+      saveAiPublicConfig({ preset: ps.value, baseUrl: bu.value.trim(), model: md.value.trim() });
+    }
+    if (ky) {
+      AI_KEY_VAULT.setKey(ky.value, Boolean(persistChk && persistChk.checked));
+    }
+  }
+
+  const saveCfgBtn = document.getElementById('aiSaveCfgBtn');
+  if (saveCfgBtn) saveCfgBtn.onclick = () => {
+    commitCfgInputs();
+    const cfg = loadAiPublicConfig();
+    const check = validateSafeAiEndpoint(cfg.baseUrl);
+    if (!check.ok) { showSubToast(check.error); return; }
+    if (!AI_KEY_VAULT.getKey()) { showSubToast('请先输入你的 API Key'); return; }
+    aiGenState.showConfig = false;
+    renderAiGenModal();
+    showSubToast('✓ API 配置已生效（' + (AI_KEY_VAULT.isPersist() ? '已记住于本机' : '仅内存保存，关页即清') + '）');
+  };
+
+  const wipeBtn = document.getElementById('aiWipeKeyBtn');
+  if (wipeBtn) wipeBtn.onclick = () => {
+    AI_KEY_VAULT.wipe();
+    renderAiGenModal();
+    showSubToast('已彻底清除 API Key');
+  };
+
+  const copyPromptBtn = document.getElementById('aiCopyPromptBtn');
+  if (copyPromptBtn) copyPromptBtn.onclick = () => {
+    const ta = document.getElementById('aiPromptInput');
+    const req = ta ? ta.value : aiGenState.promptDraft;
+    copyTextWithToast(buildCopyableExternalPrompt(aiGenState.kind, origin, req), '✓ 已复制完整提示词！去任意 AI 生成后粘入「自动解析 JSON」框即可');
+  };
+
+  const resetBtn = document.getElementById('aiResetChatBtn');
+  if (resetBtn) resetBtn.onclick = () => {
+    aiGenState.messages = [];
+    aiGenState.latestParsed = null;
+    aiGenState.promptDraft = '';
+    renderAiGenModal();
+  };
+
+  const useLatestBtn = document.getElementById('aiUseLatestBtn');
+  if (useLatestBtn) useLatestBtn.onclick = () => applyAiParsedToFormAndClose(aiGenState.latestParsed);
+
+  document.querySelectorAll('[data-ai-apply]').forEach(btn => {
+    btn.onclick = () => {
+      const m = aiGenState.messages[Number(btn.dataset.aiApply)];
+      if (m && m.parsed) applyAiParsedToFormAndClose(m.parsed);
+    };
+  });
+
+  const sendBtn = document.getElementById('aiSendBtn');
+  if (sendBtn) {
+    sendBtn.onclick = async () => {
+      if (aiGenState.loading) return;
+      commitCfgInputs();
+      const ta = document.getElementById('aiPromptInput');
+      const userReq = String(ta ? ta.value : '').trim();
+      const pubCfg = loadAiPublicConfig();
+      const ep = validateSafeAiEndpoint(pubCfg.baseUrl);
+      if (!ep.ok) { aiGenState.showConfig = true; renderAiGenModal(); showSubToast(ep.error); return; }
+      const apiKey = AI_KEY_VAULT.getKey();
+      if (!apiKey) { aiGenState.showConfig = true; renderAiGenModal(); showSubToast('请先填写你的 API Key（或点左下角零Key复制提示词）'); return; }
+      if (!pubCfg.model) { aiGenState.showConfig = true; renderAiGenModal(); showSubToast('请先填写模型名称'); return; }
+
+      const effectiveReq = userReq || (aiGenState.messages.length ? '请进一步优化平衡性与数值可读性并输出完整 JSON。' : '请结合原版条目特点，生成一份平衡、有特色的《命定之诗》化方案。');
+      aiGenState.promptDraft = '';
+      aiGenState.messages.push({ role: 'user', content: effectiveReq });
+      aiGenState.loading = true;
+      renderAiGenModal();
+
+      const apiMessages = [
+        { role: 'system', content: buildDestinyAiSystemPrompt(aiGenState.kind) },
+        { role: 'user', content: '以下是需要命定化的黑魂2原版条目数据，请务必基于它来设计：\n' + buildOriginEntrySummaryText(aiGenState.kind, origin) },
+      ];
+      for (const msg of aiGenState.messages) {
+        if (msg.rawError) continue;
+        apiMessages.push({ role: msg.role, content: msg.content });
+      }
+
+      const ctrl = new AbortController();
+      aiGenState.abortCtrl = ctrl;
+      try {
+        const resp = await fetch(ep.url, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          signal: ctrl.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + apiKey,
+          },
+          body: JSON.stringify({
+            model: pubCfg.model,
+            messages: apiMessages,
+            temperature: 0.7,
+          }),
+        });
+        const data = await resp.json().catch(() => null);
+        if (!resp.ok) {
+          const errMsg = (data && (data.error?.message || data.message)) || ('HTTP ' + resp.status);
+          throw new Error(errMsg);
+        }
+        const replyText = String(data?.choices?.[0]?.message?.content || '').trim();
+        if (!replyText) throw new Error('接口返回了空内容');
+        const parsedRes = parseDestinyJsonInput(replyText, aiGenState.kind);
+        const parsedItem = parsedRes.ok && parsedRes.items.length ? parsedRes.items[0] : null;
+        if (parsedItem) aiGenState.latestParsed = parsedItem;
+        aiGenState.messages.push({ role: 'assistant', content: replyText, parsed: parsedItem });
+      } catch (err) {
+        const isCors = err && (err.name === 'TypeError' || /Failed to fetch/i.test(String(err.message)));
+        const friendly = isCors
+          ? '请求被网络或跨域(CORS)拦截：部分接口不允许网页直连，可换用 DeepSeek/OpenRouter/支持CORS的中转站，或点左下角「零Key模式：复制完整提示词」离线生成。'
+          : ('调用失败：' + (err?.message || String(err)));
+        aiGenState.messages.push({ role: 'assistant', content: '', rawError: friendly });
+      } finally {
+        aiGenState.abortCtrl = null;
+        aiGenState.loading = false;
+        renderAiGenModal();
+      }
+    };
+  }
+}
+
 // Delegated events for submission actions & form submission
 document.addEventListener('click', async e => {
+  if (e.target.closest('#btnDcAuthAction')) {
+    e.stopPropagation();
+    if (dcAuthState.authenticated) {
+      if (confirm(`当前已登录 Discord：${dcAuthState.user?.display_name || dcAuthState.user?.username}\n是否退出登录？`)) {
+        logoutDiscordAuth();
+      }
+    } else {
+      startDiscordLogin();
+    }
+    return;
+  }
+  if (e.target.closest('#btnOpenJsonParser')) {
+    e.stopPropagation();
+    openJsonParserModal();
+    return;
+  }
   if (e.target.closest('#btnOpenSubSettings')) {
     e.stopPropagation();
     openSubSettings();
@@ -3302,6 +4794,78 @@ document.addEventListener('click', async e => {
       subUiState.editingId = null;
     }
     renderEntrySubmissionSection(cur.kind, cur.id);
+    return;
+  }
+  if (act === 'open-ai-gen') {
+    const k = actBtn.dataset.subKind || (modalHistory.length ? modalHistory[modalHistory.length - 1].kind : '');
+    const eid = Number(actBtn.dataset.subEntry || (modalHistory.length ? modalHistory[modalHistory.length - 1].id : 0));
+    if (SUBMITTABLE_KINDS.has(k) && eid) openAiGenModal(k, eid);
+    return;
+  }
+  if (act === 'dc-login') {
+    startDiscordLogin();
+    return;
+  }
+  if (act === 'parse-entry-json') {
+    const form = document.getElementById('subEntryForm');
+    const ta = document.getElementById('subEntryJsonInput');
+    const msgEl = document.getElementById('subEntryJsonMsg');
+    const pickRow = document.getElementById('subEntryJsonPickRow');
+    if (!form || !ta) return;
+    const curKind = form.dataset.kind;
+    const res = parseDestinyJsonInput(ta.value, curKind);
+    if (!res.ok) {
+      if (msgEl) { msgEl.textContent = '解析失败：' + res.error; msgEl.className = 'sub-json-msg err'; }
+      if (pickRow) pickRow.style.display = 'none';
+      return;
+    }
+    entryFormParsedCandidates = res.items;
+    const originName = normalizeMatchStr(getOriginEntryName(curKind, form.dataset.entryId));
+    let bestIdx = 0;
+    if (res.items.length > 1) {
+      const exactIdx = res.items.findIndex(x => normalizeMatchStr(x.title) === originName);
+      if (exactIdx !== -1) bestIdx = exactIdx;
+      else {
+        const sameKindIdx = res.items.findIndex(x => x.kind === curKind);
+        if (sameKindIdx !== -1) bestIdx = sameKindIdx;
+      }
+    }
+    const chosen = res.items[bestIdx];
+    const filledCount = applyParsedEntityToEntryForm(form, chosen, curKind);
+    if (msgEl) {
+      const kindWarn = chosen.kind !== curKind ? (`（注意：JSON 结构更像「${(KIND_META[chosen.kind] || {}).label || chosen.kind}」，已尽力映射字段）`) : '';
+      msgEl.textContent = `✓ 解析成功，已自动填充 ${filledCount} 项字段${kindWarn}`;
+      msgEl.className = 'sub-json-msg ' + (chosen.kind !== curKind ? 'warn' : 'ok');
+    }
+    if (pickRow) {
+      if (res.items.length > 1) {
+        pickRow.style.display = 'flex';
+        const candOpts = res.items.map((it, i) => `<option value="${i}" ${i === bestIdx ? 'selected' : ''}>[${esc((KIND_META[it.kind] || {}).label || it.kind)}] ${esc(it.title || ('条目#' + (i + 1)))} (${esc(it.quality)})</option>`).join('');
+        pickRow.innerHTML = `<span>检测到 ${res.items.length} 条命定内容，切换要填入的条目：</span><select id="subEntryJsonCandidateSel">${candOpts}</select>`;
+        const sel = document.getElementById('subEntryJsonCandidateSel');
+        if (sel) {
+          sel.onchange = () => {
+            const c = entryFormParsedCandidates[Number(sel.value)];
+            if (c) {
+              const n = applyParsedEntityToEntryForm(form, c, curKind);
+              if (msgEl) { msgEl.textContent = `✓ 已切换并填充「${c.title || '未命名'}」（${n} 项字段）`; msgEl.className = 'sub-json-msg ok'; }
+            }
+          };
+        }
+      } else {
+        pickRow.style.display = 'none';
+      }
+    }
+    showSubToast('⚡ 已自动解析命定 JSON 并填充表单');
+    return;
+  }
+  if (act === 'clear-entry-json') {
+    const ta = document.getElementById('subEntryJsonInput');
+    const msgEl = document.getElementById('subEntryJsonMsg');
+    const pickRow = document.getElementById('subEntryJsonPickRow');
+    if (ta) ta.value = '';
+    if (msgEl) { msgEl.textContent = '已清空，可粘贴新的命定 JSON'; msgEl.className = 'sub-json-msg'; }
+    if (pickRow) pickRow.style.display = 'none';
     return;
   }
   if (act === 'cancel-form') {
