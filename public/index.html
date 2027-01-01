@@ -2703,7 +2703,7 @@ async function logoutDiscordAuth() {
   renderSyncStatusPill();
   refreshOpenModalSubs();
   showSubToast('已退出 Discord 登录');
-  if (location.protocol !== 'file:') { setTimeout(() => location.reload(), 200); }
+  if (location.protocol !== 'file:') { setTimeout(() => { location.href = '/?logged_out=' + Date.now(); }, 150); }
 }
 
 window.addEventListener('message', ev => {
@@ -2736,6 +2736,14 @@ async function apiFetchJson(path, options = {}) {
 }
 
 async function initSubmissionsBackend() {
+  // 1. Instant stale-while-revalidate paint from local cache (0ms latency)
+  const cached = readJsonLS(SUB_LS_KEYS.data, []);
+  if (Array.isArray(cached) && cached.length) {
+    subStore.list = cached;
+    rebuildSubIndex();
+    render();
+  }
+
   const configured = getConfiguredApiBase();
   const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
   const candidateBase = configured || (isHttp ? '' : null);
@@ -2743,11 +2751,33 @@ async function initSubmissionsBackend() {
   if (candidateBase !== null) {
     try {
       subStore.apiBase = candidateBase;
-      const health = await apiFetchJson('/api/health', { method: 'GET' });
-      if (health && health.ok) {
+      // Fire auth check + submissions list in PARALLEL (eliminates serial /api/health round-trip!)
+      const [meRes, subRes] = await Promise.all([
+        apiFetchJson('/api/auth/me', { method: 'GET' }),
+        apiFetchJson('/api/submissions?limit=2000', { method: 'GET' }).catch(err => ({ __err: err })),
+      ]);
+      if (meRes && typeof meRes.configured === 'boolean') {
         subStore.mode = 'cloud';
         subStore.statusNote = candidateBase ? ('已连接远程云端：' + candidateBase) : '已连接本站云端数据库（多人实时共享）';
-        await Promise.all([refreshSubmissionsFromCloud(), refreshDiscordAuthState()]);
+        dcAuthState.configured = Boolean(meRes.configured);
+        dcAuthState.enforced = Boolean(meRes.enforced);
+        dcAuthState.authenticated = Boolean(meRes.authenticated);
+        dcAuthState.guildName = meRes.guild_name || '';
+        dcAuthState.user = meRes.user || null;
+        if (dcAuthState.authenticated && dcAuthState.user && !getSavedUsername()) {
+          saveUsername(dcAuthState.user.display_name || dcAuthState.user.username || '');
+        }
+        const ov = document.getElementById('dcEntryOverlay');
+        if (ov) ov.classList.toggle('open', dcAuthState.configured && !dcAuthState.authenticated);
+
+        if (subRes && Array.isArray(subRes.items)) {
+          subStore.list = subRes.items;
+          writeJsonLS(SUB_LS_KEYS.data, subStore.list);
+          rebuildSubIndex();
+        }
+        renderSyncStatusPill();
+        render();
+        refreshOpenModalSubs();
         if (location.search.includes('dc_auth=ok')) {
           showSubToast('✓ Discord 群成员验证成功，现在可以自由投稿与管理自己的方案了！');
           try { history.replaceState(null, '', location.pathname + location.hash); } catch {}
@@ -2768,9 +2798,8 @@ async function initSubmissionsBackend() {
     subStore.statusNote = '当前为离线双击打开，投稿保存在本地浏览器（支持导入导出，或在设置中填入云端地址直连多人库）';
   }
 
-  // Fallback: load local submissions
-  subStore.list = readJsonLS(SUB_LS_KEYS.data, []);
-  if (!Array.isArray(subStore.list)) subStore.list = [];
+  // Fallback: local submissions
+  subStore.list = Array.isArray(cached) ? cached : [];
   rebuildSubIndex();
   renderSyncStatusPill();
   render();
@@ -2782,6 +2811,7 @@ async function refreshSubmissionsFromCloud() {
   try {
     const res = await apiFetchJson('/api/submissions?limit=2000', { method: 'GET' });
     subStore.list = Array.isArray(res.items) ? res.items : [];
+    writeJsonLS(SUB_LS_KEYS.data, subStore.list);
     rebuildSubIndex();
     renderSyncStatusPill();
     render();

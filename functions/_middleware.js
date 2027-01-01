@@ -17,7 +17,7 @@ function renderGatePage(env) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BLACK SOULS II · 命定图鉴 · Discord 群验证</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/alice-icon.png">
+<link rel="apple-touch-icon" href="/alice-icon.webp">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -59,7 +59,7 @@ function renderGatePage(env) {
 <body>
   <main class="gate-card">
     <div class="alice-wrap">
-      <img src="/alice-icon.png" alt="Alice">
+      <img src="/alice-icon.webp" alt="Alice">
     </div>
     <h1>BLACK SOULS II · 命定图鉴</h1>
     <p class="sub">本站仅对 <b>${groupLabel}</b> 开放访问。<br>请先完成 Discord 身份与群成员验证后进入。</p>
@@ -89,7 +89,7 @@ function renderGatePage(env) {
 const PUBLIC_PATHS = new Set([
   '/favicon.png',
   '/favicon-64.png',
-  '/alice-icon.png',
+  '/alice-icon.webp',
   '/favicon.ico',
   '/api/health',
   '/api/auth/me',
@@ -124,5 +124,18 @@ export async function onRequest(context) {
     return renderGatePage(env);
   }
 
-  return next();
+  const resp = await next();
+  // Enable private browser caching for the large single-file Wiki HTML so reloads are instant
+  // (private + Vary: Cookie guarantees CDN/shared caches never leak it to unauthenticated visitors)
+  if (request.method === 'GET' && !p.startsWith('/api/') && resp.status === 200) {
+    const newHeaders = new Headers(resp.headers);
+    newHeaders.set('Cache-Control', 'private, max-age=1800, stale-while-revalidate=86400');
+    newHeaders.set('Vary', 'Cookie');
+    return new Response(resp.body, {
+      status: resp.status,
+      statusText: resp.statusText,
+      headers: newHeaders,
+    });
+  }
+  return resp;
 }
