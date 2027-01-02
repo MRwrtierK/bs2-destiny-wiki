@@ -2506,8 +2506,12 @@ document.getElementById('modalBackdrop').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    const ai = document.getElementById('aiGenBackdrop');
+    const jp = document.getElementById('jsonParserBackdrop');
     const sb = document.getElementById('subSettingsBackdrop');
-    if (sb && sb.classList.contains('open')) closeSubSettings();
+    if (ai && ai.classList.contains('open') && typeof closeAiGenModal === 'function') closeAiGenModal();
+    else if (jp && jp.classList.contains('open') && typeof closeJsonParserModal === 'function') closeJsonParserModal();
+    else if (sb && sb.classList.contains('open')) closeSubSettings();
     else closeModal();
   }
 });
@@ -3229,7 +3233,7 @@ function formatSubTime(iso) {
 }
 
 // ======================================================
-// Destiny-Poem JSON Auto-Parser (自动解析命定 JSON)
+// Destiny-Poem JSON Auto-Parser (自动解析命定 JSON / 文本图鉴)
 // ======================================================
 const DESTINY_ATTRS = ['力量', '敏捷', '体质', '智力', '精神'];
 const DESTINY_STATE_TYPE_SET = new Set(STATE_TYPES);
@@ -3237,7 +3241,7 @@ const DESTINY_STATE_TYPE_SET = new Set(STATE_TYPES);
 function cleanJsonInputText(raw) {
   let s = String(raw || '').trim();
   if (!s) return '';
-  const fenceMatch = s.match(/^```(?:json|jsonc|javascript|js)?\s*([\s\S]*?)\s*```$/i);
+  const fenceMatch = s.match(/^```(?:json|jsonc|javascript|js|yaml|yml|txt)?\s*([\s\S]*?)\s*```$/i);
   if (fenceMatch) s = fenceMatch[1].trim();
   return s;
 }
@@ -3279,6 +3283,77 @@ function stripJsonCommentsAndTrailingCommas(str) {
   return out.replace(/,\s*([}\]])/g, '$1');
 }
 
+// String-aware safe normalizer: converts single-quoted strings and unquoted keys to strict JSON without touching string contents (zero eval/Function)
+function normalizeLooseJsonSafe(str) {
+  let out = '';
+  const len = str.length;
+  let i = 0;
+  while (i < len) {
+    const c = str[i];
+    // Preserve double-quoted strings verbatim (including any single quotes or colons inside)
+    if (c === '"') {
+      out += '"';
+      i++;
+      while (i < len) {
+        const ch = str[i];
+        out += ch;
+        i++;
+        if (ch === '\\' && i < len) {
+          out += str[i];
+          i++;
+          continue;
+        }
+        if (ch === '"') break;
+      }
+      continue;
+    }
+    // Convert single-quoted string literal to valid double-quoted JSON string
+    if (c === "'") {
+      out += '"';
+      i++;
+      while (i < len) {
+        const ch = str[i];
+        if (ch === '\\' && i + 1 < len) {
+          const nxt = str[i + 1];
+          if (nxt === "'") out += "'";
+          else out += '\\' + nxt;
+          i += 2;
+          continue;
+        }
+        if (ch === '"') { out += '\\"'; i++; continue; }
+        if (ch === "'") { i++; break; }
+        if (ch === '\n') { out += '\\n'; i++; continue; }
+        if (ch === '\r') { i++; continue; }
+        out += ch;
+        i++;
+      }
+      out += '"';
+      continue;
+    }
+    // Outside strings: check for unquoted object key after { , or line start
+    if (/[A-Za-z_\u4e00-\u9fa5]/.test(c)) {
+      const prevNonSpace = out.trimEnd().slice(-1);
+      const canBeKey = !prevNonSpace || prevNonSpace === '{' || prevNonSpace === ',';
+      let j = i;
+      while (j < len && /[A-Za-z0-9_\u4e00-\u9fa5$-]/.test(str[j])) j++;
+      const word = str.slice(i, j);
+      let k = j;
+      while (k < len && (str[k] === ' ' || str[k] === '\t' || str[k] === '\r' || str[k] === '\n')) k++;
+      if (canBeKey && str[k] === ':') {
+        out += JSON.stringify(word);
+        i = j;
+        continue;
+      }
+      out += word;
+      i = j;
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+
 function extractBalancedObjectLiterals(text) {
   const out = [];
   let i = 0;
@@ -3315,23 +3390,36 @@ function tryLooseParseJson(text) {
   const s = cleanJsonInputText(text);
   if (!s) return { ok: false, error: '内容为空' };
   try { return { ok: true, value: JSON.parse(s) }; } catch {}
-  const cleaned = stripJsonCommentsAndTrailingCommas(s);
+
+  const cleaned = stripJsonCommentsAndTrailingCommas(s).trim();
   try { return { ok: true, value: JSON.parse(cleaned) }; } catch {}
-  if (/^["'][^"']+["']\s*:\s*\{/.test(cleaned)) {
-    try { return { ok: true, value: JSON.parse('{' + cleaned + '}') }; } catch {}
+
+  // Strip trailing semicolon or comma for bare key-value snippet(s): "剑": { ... },
+  const trimmedNoTrail = cleaned.replace(/[;,]\s*$/, '').trim();
+  try { return { ok: true, value: JSON.parse(trimmedNoTrail) }; } catch {}
+
+  if (/^["'][^"']+["']\s*:\s*\{/.test(trimmedNoTrail)) {
+    try { return { ok: true, value: JSON.parse('{' + trimmedNoTrail + '}') }; } catch {}
   }
-  const blocks = extractBalancedObjectLiterals(cleaned);
-  if (blocks.length === 1) {
-    try { return { ok: true, value: JSON.parse(blocks[0]) }; } catch {}
-  }
-  // Safe pure-JSON normalizer for single-quoted strings & unquoted keys (zero eval / Function)
+
+  // Safe string-aware normalizer for single-quoted strings & unquoted keys (zero eval / Function)
   try {
-    let norm = cleaned.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, (_, inner) => '"' + inner.replace(/\\'/g, "'").replace(/"/g, '\\"') + '"');
-    norm = norm.replace(/([{,]\s*)([A-Za-z_\u4e00-\u9fa5][A-Za-z0-9_\u4e00-\u9fa5]*)\s*:/g, '$1"$2":');
+    const norm = normalizeLooseJsonSafe(trimmedNoTrail).replace(/[;,]\s*$/, '').trim();
     const wrapped = /^"[^"]+"\s*:\s*\{/.test(norm) ? ('{' + norm + '}') : norm;
     const val = JSON.parse(wrapped);
     if (val && typeof val === 'object') return { ok: true, value: val };
   } catch {}
+
+  // Fallback: single balanced object literal embedded in prose
+  const blocks = extractBalancedObjectLiterals(cleaned);
+  if (blocks.length === 1) {
+    try { return { ok: true, value: JSON.parse(blocks[0]) }; } catch {}
+    try {
+      const normBlk = normalizeLooseJsonSafe(blocks[0]);
+      const val = JSON.parse(normBlk);
+      if (val && typeof val === 'object') return { ok: true, value: val };
+    } catch {}
+  }
   return { ok: false, error: '无法解析为合法 JSON（请检查括号、引号或逗号是否成对）' };
 }
 
@@ -3343,7 +3431,7 @@ function isDestinyEntityObject(obj) {
   for (const k of signals) { if (has(k)) score++; }
   if (has('效果')) return true;
   if (has('品质') && score >= 2) return true;
-  if (has('类型') && (has('剩余时间') || has('来源') || has('层数'))) return true;
+  if (has('类型') && (has('剩余时间') || has('持续时间') || has('来源') || has('层数'))) return true;
   return false;
 }
 
@@ -3352,12 +3440,12 @@ function inferDestinyKind(obj, containerHint = '', preferredKind = '') {
   const hint = String(containerHint || '');
   const typeStr = String(obj['类型'] || '').trim();
   const slotStr = String(obj['位置'] || '').trim();
-  const tags = Array.isArray(obj['标签']) ? obj['标签'].map(x => String(x)) : (typeof obj['标签'] === 'string' ? [obj['标签']] : []);
+  const tags = normalizeTagArray(obj['标签']);
   const tagJoined = tags.join(' ');
 
   if (
     DESTINY_STATE_TYPE_SET.has(typeStr) ||
-    has('剩余时间') || has('层数') ||
+    has('剩余时间') || has('持续时间') || has('层数') ||
     (has('来源') && !has('品质')) ||
     /状态|state|buff|debuff/i.test(hint)
   ) {
@@ -3372,11 +3460,11 @@ function inferDestinyKind(obj, containerHint = '', preferredKind = '') {
   }
   if (
     slotStr ||
-    /武器|防具|饰品|装备|盾|枪|戒指|护符|头盔|铠甲/.test(typeStr) ||
+    /武器|防具|饰品|装备|盾|枪|剑|刀|匕首|斧|锤|杖|弓|铳|矛|鞭|拳|爪|戒指|护符|头盔|铠甲|轻甲|重甲|长袍|法衣/.test(typeStr) ||
     /装备|gear|equip|weapon|armor/i.test(hint)
   ) {
-    if (/weapon|武器/i.test(hint) || /武器/.test(typeStr) || /主手|双手/.test(slotStr)) return 'weapon';
-    if (/armor|防具|饰品/i.test(hint) || /防具|饰品|盾|戒指|护符|头盔|躯干|副手/.test(typeStr + ' ' + slotStr)) return 'armor';
+    if (/weapon|武器/i.test(hint) || /武器|剑|刀|匕首|斧|锤|杖|弓|铳|枪|矛|鞭|拳|爪/.test(typeStr) || /主手|双手/.test(slotStr)) return 'weapon';
+    if (/armor|防具|饰品/i.test(hint) || /防具|饰品|盾|戒指|护符|头盔|铠甲|轻甲|重甲|长袍|法衣|躯干|副手/.test(typeStr + ' ' + slotStr)) return 'armor';
     if (/有效距离/.test(tagJoined) && /攻击\s*[:：]/.test(tagJoined) && !/防御\s*[:：]/.test(tagJoined)) return 'weapon';
     if (/防御\s*[:：]/.test(tagJoined) && !/攻击\s*[:：]/.test(tagJoined)) return 'armor';
     if (preferredKind === 'weapon' || preferredKind === 'armor') return preferredKind;
@@ -3473,7 +3561,7 @@ function mapDestinyEntityToFormData(name, obj, kind) {
     if (obj['备注']) extraNotes.push(String(obj['备注']).trim());
     if (tags.length) extraNotes.push('标签: [' + tags.join('][') + ']');
     if (extraNotes.length) fields.note = extraNotes.join('\n');
-    return { kind, title: String(name || '').trim(), quality, fields };
+    return { kind, title: String(name || '').trim(), quality, fields, rawObj: obj };
   }
 
   if (obj['描述']) fields.desc = String(obj['描述']).trim();
@@ -3532,7 +3620,107 @@ function mapDestinyEntityToFormData(name, obj, kind) {
   if (obj['_隐藏'] === true) extraNotes.push('纯战斗主动技（默认 _隐藏: true）');
   if (extraNotes.length) fields.note = extraNotes.join('\n');
 
-  return { kind, title: String(name || '').trim(), quality, fields };
+  return { kind, title: String(name || '').trim(), quality, fields, rawObj: obj };
+}
+
+// Parse Destiny plain-text / YAML-style blocks (e.g. copied from "复制命定文本" or DLC 武器/道具/技能图鉴)
+function parseDestinyTextBlocks(rawText, containerHint = '') {
+  const text = String(rawText || '').replace(/\r\n/g, '\n');
+  if (!/(?:^|\n)\s*(?:品质|类型)\s*[:：]/.test(text)) return [];
+  const lines = text.split('\n');
+  const entities = [];
+  const fieldRe = /^(品质|类型|位置|消耗|标签|效果|描述|层数|剩余时间|持续时间|来源|备注|数量)\s*[:：]\s*(.*)$/;
+
+  let cur = null;
+  let curField = '';
+  let lastNonEmptyLine = '';
+
+  function flushCur() {
+    if (!cur) return;
+    if (cur.effLines.length) {
+      cur.obj['效果'] = cur.effLines.join('\n');
+    }
+    if (cur.name && isDestinyEntityObject(cur.obj)) {
+      entities.push({ name: cur.name, obj: cur.obj, hint: containerHint });
+    }
+    cur = null;
+    curField = '';
+  }
+
+  function cleanHeadingName(line) {
+    let s = String(line || '').trim();
+    s = s.replace(/^[■▪●◆◇★✦•\-*#>\s]+/, '').trim();
+    s = s.replace(/^\*\*(.+)\*\*$/, '$1').trim();
+    if (!s || s.length > 60) return '';
+    if (/^[【\[（(]/.test(s) && s.length > 24) return '';
+    if (/^(说明|注|备注|注意)[:：]/.test(s)) return '';
+    return s;
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const trimmed = rawLine.trim();
+
+    if (!trimmed) {
+      if (cur && (cur.obj['描述'] || cur.effLines.length)) {
+        flushCur();
+      }
+      lastNonEmptyLine = '';
+      continue;
+    }
+
+    const isIndented = /^\s{2,}|^\t/.test(rawLine);
+    const fm = !isIndented ? trimmed.match(fieldRe) : null;
+
+    if (fm) {
+      const fk = fm[1];
+      const fv = fm[2].trim();
+      // Start a new entity when encountering 品质 or (类型 while not already in an active entity)
+      if (!cur || (fk === '品质' && (cur.obj['品质'] || cur.obj['效果'] || cur.effLines.length)) || (fk === '类型' && cur.obj['类型'])) {
+        flushCur();
+        const inferredName = cleanHeadingName(lastNonEmptyLine);
+        cur = { name: inferredName, obj: {}, effLines: [] };
+      }
+      curField = fk;
+      if (fk === '效果') {
+        if (fv) cur.effLines.push(fv.replace(/^[-•]\s*/, ''));
+      } else {
+        cur.obj[fk] = fv;
+      }
+      lastNonEmptyLine = trimmed;
+      continue;
+    }
+
+    if (cur && curField === '效果' && (isIndented || /^[-•]\s+/.test(trimmed))) {
+      cur.effLines.push(trimmed.replace(/^[-•]\s*/, ''));
+      continue;
+    }
+
+    if (cur && trimmed.startsWith('# 备注:')) {
+      cur.obj['备注'] = trimmed.replace(/^#\s*备注\s*[:：]\s*/, '').trim();
+      continue;
+    }
+
+    // Lookahead: if next non-empty line starts with 品质: or 类型:, this line is a heading for a new entity
+    let nextTrim = '';
+    for (let j = i + 1; j < lines.length && j <= i + 2; j++) {
+      if (lines[j].trim()) { nextTrim = lines[j].trim(); break; }
+    }
+    if (/^(?:品质|类型)\s*[:：]/.test(nextTrim)) {
+      flushCur();
+      lastNonEmptyLine = trimmed;
+      continue;
+    }
+
+    if (cur && curField === '描述' && isIndented) {
+      cur.obj['描述'] = (cur.obj['描述'] ? cur.obj['描述'] + '\n' : '') + trimmed;
+      continue;
+    }
+
+    lastNonEmptyLine = trimmed;
+  }
+  flushCur();
+  return entities;
 }
 
 function extractDestinyEntitiesFromData(root, preferredKind = '') {
@@ -3575,11 +3763,14 @@ function extractDestinyEntitiesFromData(root, preferredKind = '') {
         }
       }
     }
-    const fenceRegex = new RegExp('```json\s*([\s\S]*?)```', 'gi');
+    const fenceRegex = /```(?:json|jsonc|javascript|js)?\s*([\s\S]*?)```/gi;
     while ((m = fenceRegex.exec(text)) !== null) {
       const parsed = tryLooseParseJson(m[1]);
       if (parsed.ok) walk(parsed.value, entryName || '', 0);
     }
+    // Also support Destiny text-catalog format inside DLC worldbook entries (e.g. ■ 骑士之剑 / 品质: ... / 效果: ...)
+    const txtEnts = parseDestinyTextBlocks(text, entryName || '');
+    for (const te of txtEnts) pushEntity(te.name, te.obj, te.hint);
   }
 
   function walk(node, hint = '', depth = 0) {
@@ -3632,7 +3823,7 @@ function extractDestinyEntitiesFromData(root, preferredKind = '') {
 
 function parseDestinyJsonInput(rawText, preferredKind = '') {
   const text = String(rawText || '').trim();
-  if (!text) return { ok: false, error: '请先粘贴《命定之诗》JSON 内容', items: [] };
+  if (!text) return { ok: false, error: '请先粘贴《命定之诗》JSON 或命定文本内容', items: [] };
 
   const parsed = tryLooseParseJson(text);
   if (parsed.ok) {
@@ -3645,18 +3836,25 @@ function parseDestinyJsonInput(rawText, preferredKind = '') {
     };
   }
 
+  // Try extracting from fenced blocks, EJS script snippets, or Destiny YAML/text blocks
   const fromScript = extractDestinyEntitiesFromData({ entries: [{ content: text, comment: '' }] }, preferredKind);
   if (fromScript.length) return { ok: true, items: fromScript };
 
   const items = [];
+  const seenSig = new Set();
   const blocks = extractBalancedObjectLiterals(stripJsonCommentsAndTrailingCommas(text));
   for (const blk of blocks) {
     const p = tryLooseParseJson(blk);
-    if (p.ok) items.push(...extractDestinyEntitiesFromData(p.value, preferredKind));
+    if (p.ok) {
+      for (const it of extractDestinyEntitiesFromData(p.value, preferredKind)) {
+        const sig = it.kind + '|' + it.title + '|' + (it.fields.effects || '').slice(0, 60);
+        if (!seenSig.has(sig)) { seenSig.add(sig); items.push(it); }
+      }
+    }
   }
   if (items.length) return { ok: true, items };
 
-  return { ok: false, error: parsed.error || '无法解析输入内容，请确认是有效的《命定》JSON 片段', items: [] };
+  return { ok: false, error: parsed.error || '无法解析输入内容，请确认是有效的《命定》JSON 或命定文本片段', items: [] };
 }
 
 function normalizeMatchStr(s) {
@@ -3711,15 +3909,25 @@ function findBestWikiMatch(kind, title) {
 
 function applyParsedEntityToEntryForm(form, entity, currentKind) {
   if (!form || !entity) return 0;
+  // Reset all template fields first so switching between parsed candidates never leaves stale values
+  form.querySelectorAll('[name^="f_"]').forEach(ctrl => {
+    if (ctrl.tagName === 'SELECT') ctrl.selectedIndex = 0;
+    else ctrl.value = '';
+  });
+  // If parsed entity has rawObj and was mapped to another kind, re-map it to currentKind for best field fit
+  const mapped = (entity.rawObj && entity.kind !== currentKind)
+    ? mapDestinyEntityToFormData(entity.title || entity.rawName, entity.rawObj, currentKind)
+    : entity;
+
   let filled = 0;
   const titleInput = form.querySelector('input[name="title"]');
-  if (titleInput && entity.title) { titleInput.value = entity.title; filled++; }
+  if (titleInput && mapped.title) { titleInput.value = mapped.title; filled++; }
   const qualSel = form.querySelector('select[name="quality"]');
-  if (qualSel && entity.quality) {
-    const qVal = normalizeQualityValue(currentKind, entity.quality, entity.quality);
+  if (qualSel && mapped.quality) {
+    const qVal = normalizeQualityValue(currentKind, mapped.quality, mapped.quality);
     if (Array.from(qualSel.options).some(o => o.value === qVal)) { qualSel.value = qVal; filled++; }
   }
-  const fields = entity.fields || {};
+  const fields = mapped.fields || {};
   for (const [k, v] of Object.entries(fields)) {
     if (v === undefined || v === null || String(v).trim() === '') continue;
     const ctrl = form.querySelector('[name="f_' + k + '"]');
@@ -4283,13 +4491,18 @@ function runBatchJsonParse(rawText) {
   jsonParserState.items = res.items.map((it, idx) => {
     const match = findBestWikiMatch(it.kind, it.title);
     const finalKind = match.entry && match.confidence === 'exact' ? match.kind : it.kind;
+    const remapped = (it.rawObj && finalKind !== it.kind)
+      ? mapDestinyEntityToFormData(it.title || it.rawName, it.rawObj, finalKind)
+      : it;
     return {
       uid: idx,
       checked: Boolean(match.entry),
       kind: finalKind,
-      title: it.title || (match.entry ? (match.entry.name_zh || match.entry.name_en) : ('未命名#' + (idx + 1))),
-      quality: normalizeQualityValue(finalKind, it.quality, it.quality),
-      fields: it.fields || {},
+      title: remapped.title || (match.entry ? (match.entry.name_zh || match.entry.name_en) : ('未命名#' + (idx + 1))),
+      quality: normalizeQualityValue(finalKind, remapped.quality, remapped.quality),
+      fields: remapped.fields || {},
+      rawObj: it.rawObj || null,
+      rawName: it.rawName || it.title || '',
       matchEntryId: match.entry ? match.entry.id : '',
       matchConfidence: match.confidence,
       searchQuery: '',
@@ -4314,6 +4527,8 @@ function bindJsonParserModalEvents() {
       catch (err) { showSubToast('读取文件失败：' + err.message); }
     };
   }
+  const rawTa = document.getElementById('jpRawInput');
+  if (rawTa) rawTa.oninput = () => { jsonParserState.rawText = rawTa.value; };
   const btnParse = document.getElementById('jpBtnParse');
   if (btnParse) {
     btnParse.onclick = () => {
@@ -4351,7 +4566,13 @@ function bindJsonParserModalEvents() {
       const it = jsonParserState.items[idx];
       if (!it) return;
       it.kind = el.value;
-      it.quality = normalizeQualityValue(it.kind, it.quality, it.quality);
+      if (it.rawObj) {
+        const remapped = mapDestinyEntityToFormData(it.title || it.rawName, it.rawObj, it.kind);
+        it.quality = remapped.quality;
+        it.fields = remapped.fields || {};
+      } else {
+        it.quality = normalizeQualityValue(it.kind, it.quality, it.quality);
+      }
       const m = findBestWikiMatch(it.kind, it.title);
       it.matchEntryId = (m.entry && m.kind === it.kind) ? m.entry.id : '';
       it.matchConfidence = it.matchEntryId ? m.confidence : 'none';
@@ -4417,6 +4638,7 @@ function bindJsonParserModalEvents() {
       renderJsonParserModal();
       let okCount = 0;
       let failCount = 0;
+      let lastErr = '';
       for (const it of targets) {
         try {
           await createSubmissionRecord({
@@ -4427,8 +4649,13 @@ function bindJsonParserModalEvents() {
             quality: it.quality,
             fields: it.fields || {},
           });
+          it.checked = false;
           okCount++;
-        } catch { failCount++; }
+        } catch (err) {
+          failCount++;
+          lastErr = err?.message || String(err);
+          if (/频繁|429|登录|Discord/i.test(lastErr)) break;
+        }
       }
       jsonParserState.importing = false;
       render();
@@ -4437,7 +4664,8 @@ function bindJsonParserModalEvents() {
         showSubToast(`✦ 成功批量发布 ${okCount} 条命定化投稿！`);
         closeJsonParserModal();
       } else {
-        showSubToast(`发布完成：成功 ${okCount} 条，失败 ${failCount} 条`);
+        const reason = lastErr ? ('：' + lastErr) : '';
+        showSubToast(`批量投稿部分失败（成功 ${okCount}，失败 ${failCount}${reason}），未发布项保持勾选`);
         renderJsonParserModal();
       }
     };

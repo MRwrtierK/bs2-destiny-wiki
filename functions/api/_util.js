@@ -126,7 +126,7 @@ export function parseCookies(request) {
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) map[k] = decodeURIComponent(v);
+    if (k) { try { map[k] = decodeURIComponent(v); } catch { map[k] = v; } }
   }
   return map;
 }

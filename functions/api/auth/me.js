@@ -1,4 +1,4 @@
-import { json, optionsResp, isDiscordAuthConfigured, getAuthSession } from '../_util.js';
+import { json, optionsResp, isDiscordAuthConfigured, getAllowedGuildIds, getAuthSession } from '../_util.js';
 
 export async function onRequestOptions({ request }) {
   return optionsResp(request);
@@ -16,7 +16,8 @@ export async function onRequestGet({ request, env }) {
     }, 200, request);
   }
   const session = await getAuthSession(request, env);
-  const validGuild = session && String(session.guild_id || '') === String(env.DISCORD_GUILD_ID || '').trim();
+  const allowedGuilds = getAllowedGuildIds(env);
+  const validGuild = Boolean(session && allowedGuilds.includes(String(session.guild_id || '')));
   if (!session || !validGuild) {
     return json({
       configured: true,
